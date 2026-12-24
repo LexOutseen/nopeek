@@ -29,6 +29,7 @@ vm.runInNewContext(source + "\nrecordTabStats(42,{blocked:1})", {
   tabStats, addGlobalStats() {}, readSettings: async () => ({}), BADGE_ON: "#000",
   core: {siteHost: () => "example.com", resolve: () => ({enabled:true})},
   chrome: {tabs:{get:async () => ({url:"https://example.com"})},action:{
+    async setBadgeText() {},
     async setBadgeBackgroundColor() { attempts++; throw new Error("No tab with id: 42."); }
   }}
 });

@@ -125,7 +125,7 @@
     }
   }
   async function stats(){
-    const {npStats:{days={}}={}}=await chrome.storage.local.get("npStats");
+    const {npStats:{days={}}={}}=await (globalThis.browser || chrome).storage.local.get("npStats");
     const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {label:d.toLocaleDateString("en",{weekday:"short"}),...days[d.toLocaleDateString("sv-SE")]};});
     const max=Math.max(1,...week.map(d=>d.blocked||0));
 

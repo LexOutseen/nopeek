@@ -57,7 +57,7 @@
 
   async function writeSettings(settings) {
     const next = core.normalizeSettings(settings);
-    await chrome.storage.local.set({ settings: next });
+    await (globalThis.browser || chrome).storage.local.set({ settings: next });
     return next;
   }
 

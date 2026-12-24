@@ -19,3 +19,40 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build:browsers
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npm run test:engines
+  apple:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build:browsers
+      - name: Generate Safari project
+        run: |
+          xcrun safari-web-extension-converter "$PWD/dist/safari" --project-location "$RUNNER_TEMP" --app-name NoPeek --bundle-identifier com.outseendigital.nopeek --no-prompt --no-open
+          cd "$RUNNER_TEMP/NoPeek"
+          xcodebuild -list
+      - name: Compile macOS and iOS targets without signing
+        run: |
+          cd "$RUNNER_TEMP/NoPeek"
+          xcodebuild -quiet -alltargets CODE_SIGNING_ALLOWED=NO build

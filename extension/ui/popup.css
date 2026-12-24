@@ -222,3 +222,18 @@ body.popup{
 .popup #coverGrid .cover-swatch{height:38px}
 .popup #coverGrid .name{display:block;font-size:11px;color:inherit}
 .popup #coverGrid .active .name{font-weight:750}
+
+/* Compact popovers and phone-width extension pages */
+@media (max-width: 383px), (pointer: coarse) {
+  body.popup:not(.panel), body.popup:not(.panel) .app {
+    width: min(384px, 100vw);
+    height: min(600px, 100dvh);
+  }
+  .popup .pop-body {padding-inline: 10px}
+  .popup .head-actions button {min-height: 40px; min-width: 40px}
+  .popup .site-line {flex-wrap: wrap}
+  .popup .pop-body {overscroll-behavior: contain}
+}
+@media (max-width: 350px) {
+  .popup #levelGrid {grid-template-columns: repeat(2,minmax(0,1fr))}
+}

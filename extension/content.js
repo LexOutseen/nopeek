@@ -789,7 +789,7 @@
     if (!payload.url && !payload.dataUrl) return onAIFailure(el,entry);
     let response;
     try {
-      response = await chrome.runtime.sendMessage({ type: "nopeek:classify", payload });
+      response = await (globalThis.browser || chrome).runtime.sendMessage({ type: "nopeek:classify", payload });
     } catch {
       if (current()) onAIFailure(el, entry);
       return;
@@ -959,7 +959,7 @@
     try {
       const src=entry.aiUrl;
       if (!/^https?:/i.test(src)) return;
-      const result=await chrome.runtime.sendMessage({type:"nopeek:pixelate",src});
+      const result=await (globalThis.browser || chrome).runtime.sendMessage({type:"nopeek:pixelate",src});
       if (!result?.url || state.tracked.get(el)!==entry) return;
       const img=new Image();
       img.src=result.url;

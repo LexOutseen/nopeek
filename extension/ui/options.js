@@ -690,14 +690,14 @@
   }
 
   async function verifyPin(pin) {
-    const {pinFailures = {count:0,until:0}} = await chrome.storage.local.get("pinFailures");
+    const {pinFailures = {count:0,until:0}} = await (globalThis.browser || chrome).storage.local.get("pinFailures");
     if (Date.now() < pinFailures.until) { UI.toast("Please wait before trying again"); return false; }
     const salt = state.settings.safe.salt;
     if (!salt || !state.settings.safe.pin) return false;
     const hash = await core.hashPin(pin, salt, state.settings.safe.iterations);
     const ok = hash === state.settings.safe.pin;
     const count = ok ? 0 : pinFailures.count + 1;
-    await chrome.storage.local.set({pinFailures:{count:count%5,until: count>=5 ? Date.now()+30000 : 0}});
+    await (globalThis.browser || chrome).storage.local.set({pinFailures:{count:count%5,until: count>=5 ? Date.now()+30000 : 0}});
     return ok;
   }
 
@@ -1180,7 +1180,7 @@
 
   function bindFinder(){
     // Resolve metadata before the click so native sharing retains user activation.
-    chrome.management?.getSelf?.().then(info => { installInfo = info; }).catch(() => {});
+    (globalThis.browser || chrome).management?.getSelf?.()?.then(info => { installInfo = info; }).catch(() => {});
     $("#shareNoPeek").addEventListener("click", shareNoPeek);
     const finder=$("#finder"), input=$("#searchSettings"), results=$("#matches");
     $("#findSetting").insertAdjacentHTML("afterbegin",npIcons.search);
@@ -1308,7 +1308,8 @@
 
   async function loadMeta() {
     try {
-      $("#version").textContent = chrome.runtime.getManifest().version;
+      const manifest = chrome.runtime.getManifest();
+      $("#version").textContent = manifest.version_name || manifest.version;
     } catch {}
     try {
       chrome.storage.local.getBytesInUse(null, (bytes) => {

@@ -1,14 +1,12 @@
 import { initBackend } from "./backend.js";
 import * as tf from "@tensorflow/tfjs";
 import { load as loadNsfwModel } from "nsfwjs/core";
-import { MobileNetV2Model } from "nsfwjs/models/mobilenet_v2";
 
-import { MobileNetV2MidModel } from "nsfwjs/models/mobilenet_v2_mid";
 
 let secondModel;
 async function secondOpinion(canvas) {
-  secondModel ??= loadNsfwModel("MobileNetV2Mid", {
-    size: 224, type: "graph", modelDefinitions: [MobileNetV2MidModel]
+  secondModel ??= loadNsfwModel(chrome.runtime.getURL("model/MobileNetV2Mid/model.json"), {
+    size: 224, type: "graph"
   }).catch(error => { secondModel = null; throw error; });
   return topPredictions(await (await secondModel).classify(canvas, 5));
 }
@@ -42,9 +40,8 @@ async function loadNsfw() {
       const started = performance.now();
       report("loading");
       await initBackend();
-      nsfwModel = await loadNsfwModel("MobileNetV2", {
-        size: 224,
-        modelDefinitions: [MobileNetV2Model]
+      nsfwModel = await loadNsfwModel(chrome.runtime.getURL("model/MobileNetV2/model.json"), {
+        size: 224
       });
       report("ready", { ms: Math.round(performance.now() - started) });
       return nsfwModel;
@@ -311,28 +308,23 @@ async function warmup(payload) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.target !== "np-offscreen") return;
-  if (message.type === "classify") {
-    serializedWork(message.payload || {}).then(sendResponse);
-    return true;
-  }
-  if (message.type === "warmup") {
-    warmup(message || {}).then(sendResponse, (error) =>
-      sendResponse({ ok: false, error: String((error && error.message) || error) })
-    );
-    return true;
-  }
-  if (message.type === "status") {
-    sendResponse({
-      ready: !!nsfwModel,
-      backend: tf.getBackend(),
-      loading: !!nsfwLoading && !nsfwModel,
-      peopleReady
-    });
-    return false;
-  }
-  return false;
-});
+async function handleAnalysis(message) {
+  if (message.type === "classify") return serializedWork(message.payload || {});
+  if (message.type === "warmup") return warmup(message);
+  if (message.type === "status") return {
+    ready: !!nsfwModel, backend: tf.getBackend(),
+    loading: !!nsfwLoading && !nsfwModel, peopleReady
+  };
+}
 
-loadNsfw().catch(() => {});
+if (globalThis.NoPeekCore) {
+  globalThis.noPeekAnalyze = handleAnalysis;
+} else {
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.target !== "np-offscreen") return;
+    handleAnalysis(message).then(sendResponse, error =>
+      sendResponse({ok:false,error:String(error?.message || error)}));
+    return true;
+  });
+  loadNsfw().catch(() => {});
+}

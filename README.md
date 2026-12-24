@@ -1,19 +1,19 @@
 <div align="center">
   <a href="#install"><img src="docs/images/banner.jpg" width="100%" alt="NoPeek — Browse on your terms. Hide unwanted images."></a>
-  <h1>NoPeek · 1.0 Beta 1</h1>
+  <h1>NoPeek · 1.0 Beta 2</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.1.zip"><img src="docs/buttons/download.svg" alt="Download beta source ZIP"></a>
+    <a href="https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.2.zip"><img src="docs/buttons/download.svg" alt="Download beta source ZIP"></a>
     <a href="#install"><img src="docs/buttons/install.svg" alt="Install guide"></a>
     <a href="#contribute"><img src="docs/buttons/contribute.svg" alt="Contribute"></a>
   </p>
   <p>
     <a href="#browsers"><img src="docs/buttons/chrome.svg" alt="Chrome beta"></a>
     <a href="#browsers"><img src="docs/buttons/edge.svg" alt="Edge tested"></a>
-    <a href="#browsers"><img src="docs/buttons/firefox.svg" alt="Firefox planned"></a>
-    <a href="#browsers"><img src="docs/buttons/safari.svg" alt="Safari planned"></a>
+    <a href="#browsers"><img src="docs/buttons/firefox.svg" alt="Firefox beta"></a>
+    <a href="#browsers"><img src="docs/buttons/safari.svg" alt="Safari preview"></a>
   </p>
-  <p><a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/fariyaraza621/nopeek/releases/tag/v1.0.0-beta.1">Release notes</a></p>
+  <p><a href="docs/wiki/Home.md">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/fariyaraza621/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
 </div>
 
 > **Get the beta from GitHub.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
@@ -53,15 +53,15 @@
 
 ## Install
 
-1. [Download NoPeek 1.0 Beta 1](https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.1.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
+1. [Download NoPeek 1.0 Beta 2](https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.2.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
 2. Install Node.js 22.13.0 with npm 10. Open a terminal in the extracted folder containing **package.json** and run
 
    ~~~sh
    npm ci
-   npm run build
+   npm run build:browsers
    ~~~
 
-3. Open <code>chrome://extensions</code> in Chrome or <code>edge://extensions</code> in Edge.
+3. For Firefox or Safari, follow the [platform guide](docs/wiki/Installation.md). For Chrome or Edge, open <code>chrome://extensions</code> in Chrome or <code>edge://extensions</code> in Edge.
 4. Enable **Developer mode**, click **Load unpacked**, and select the **extension/** folder inside the project.
 5. Pin NoPeek, choose your protection level and refresh any pages you already had open.
 
@@ -82,10 +82,12 @@ Open **Settings → Word filters**, add **spoiler**, then enter **Season finale 
 | --- | --- |
 | Google Chrome 116+ | Desktop beta via Load unpacked |
 | Microsoft Edge | Desktop beta tested locally on Windows |
-| Mozilla Firefox | Planned. No compatible package yet. |
-| Apple Safari | Planned. No Safari app or extension package yet. |
+| Mozilla Firefox | Desktop beta tested as a temporary add-on. Load **dist/firefox/manifest.json**. |
+| Apple Safari | Developer preview in **dist/safari/**. Requires Xcode on macOS. |
+| Firefox for Android | Experimental build. Developer installation only. |
+| Safari on iPhone and iPad | Requires a signed iOS target. |
 
-The current build uses Chrome's offscreen document and side panel APIs. Firefox and Safari need separate integration and testing. [Help with browser support](#contribute).
+Touch controls and layouts were tested at 320–430 px in Firefox and WebKit. Physical phones and native Safari browsing still need verification. [Mobile setup](docs/wiki/Mobile.md) · The side panel is available on supporting browsers. [Help with browser support](#contribute).
 
 ## Privacy and limitations
 
@@ -104,7 +106,8 @@ Found a missed image, a layout issue or a browser compatibility gap? [Check exis
 3. Run the checks below from the repository root. Browser tests use temporary profiles and local fixtures. You can set **NP_BROWSER** to a compatible executable instead of installing Playwright Chromium.
 
 ~~~sh
-npx playwright install chromium
+npx playwright install chromium firefox webkit
+npm run test:engines
 npm test
 npm run test:load
 npm run test:ui

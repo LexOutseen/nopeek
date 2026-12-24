@@ -1,6 +1,6 @@
 {
   "name": "nopeek-extension",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "private": true,
   "description": "NoPeek — on-device image filtering for the web",
   "scripts": {
@@ -8,7 +8,9 @@
     "sync-swatches": "node scripts/sync-swatches.mjs",
     "test": "node scripts/test-policy.mjs && node scripts/test-runtime-fallbacks.mjs && node scripts/sync-swatches.mjs && node scripts/check-locales.mjs && node scripts/test-features.mjs && node scripts/test-extension.mjs",
     "test:load": "node scripts/test-load.mjs",
-    "test:ui": "node scripts/test-popup.mjs && node scripts/test-settings.mjs && node scripts/test-profiles.mjs && node scripts/test-safe.mjs && node scripts/test-words.mjs && node scripts/test-mint.mjs"
+    "test:ui": "node scripts/test-popup.mjs && node scripts/test-settings.mjs && node scripts/test-profiles.mjs && node scripts/test-safe.mjs && node scripts/test-words.mjs && node scripts/test-mint.mjs",
+    "build:browsers": "npm run build && node scripts/build-browsers.mjs",
+    "test:engines": "node scripts/test-engines.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

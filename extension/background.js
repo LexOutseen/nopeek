@@ -1,4 +1,23 @@
-importScripts("lib/core.js");
+if (typeof importScripts === "function") importScripts("lib/core.js");
+
+(function (chrome) {
+// Firefox and Safari have a document-backed event page. Load our own
+// analyzer only on demand and keep the handler in this extension context.
+const eventPage = typeof document !== "undefined";
+let analyzerLoad;
+function loadAnalyzer() {
+  if (!analyzerLoad) {
+    analyzerLoad = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = chrome.runtime.getURL("analyzer-bundle.js");
+      script.onload = () => typeof self.noPeekAnalyze === "function"
+        ? resolve() : reject(new Error("Analyzer did not register"));
+      script.onerror = () => reject(new Error("Analyzer failed to load"));
+      document.head.append(script);
+    }).catch(error => { analyzerLoad = null; throw error; });
+  }
+  return analyzerLoad;
+}
 
 const core = self.NoPeekCore;
 const BADGE_ON = "#C2313E";
@@ -23,6 +42,7 @@ async function writeSettings(settings) {
 }
 
 async function ensureOffscreen() {
+  if (eventPage) return loadAnalyzer();
   try {
     if (await chrome.offscreen.hasDocument()) return;
   } catch {}
@@ -61,6 +81,7 @@ function validPayload(payload) {
 }
 
 async function sendToOffscreen(message, timeoutMs, label) {
+  if (eventPage) return withTimeout(self.noPeekAnalyze(message), timeoutMs, label);
   let lastError = null;
   const deadline = Date.now() + Math.min(4000, timeoutMs);
   while (Date.now() < deadline) {
@@ -181,6 +202,7 @@ function recordTabStats(tabId, message) {
 }
 
 async function updateBadgeForTab(tabId, tabArg) {
+  if (!chrome.action?.setBadgeText || !chrome.action?.setBadgeBackgroundColor) return;
   let tab = tabArg;
   if (!tab) {
     try {
@@ -233,11 +255,11 @@ async function refreshAllBadges() {
 
 async function queryAiStatus() {
   try {
-    if (!(await chrome.offscreen.hasDocument())) {
+    if (eventPage ? !self.noPeekAnalyze : !(await chrome.offscreen.hasDocument())) {
       return { status: "idle", backend: "", ready: false };
     }
     const response = await withTimeout(
-      chrome.runtime.sendMessage({ type: "status", target: "np-offscreen" }),
+      eventPage ? self.noPeekAnalyze({type:"status"}) : chrome.runtime.sendMessage({ type: "status", target: "np-offscreen" }),
       2500,
       "status-timeout"
     );
@@ -257,7 +279,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   if (!settings) {
     await chrome.storage.local.set({ settings: core.DEFAULT_SETTINGS });
   }
-  await setupContextMenus();
+  if (chrome.contextMenus?.create) await setupContextMenus().catch(() => {});
   if (details.reason === "install") {
     try {
       await chrome.tabs.create({ url: chrome.runtime.getURL("ui/options.html?welcome=1") });
@@ -292,14 +314,14 @@ async function setupContextMenus() {
     title: chrome.i18n.getMessage("menuPauseSite"),
     contexts: ["page"]
   });
-  chrome.contextMenus.create({
+  if (chrome.sidePanel?.open) chrome.contextMenus.create({
     id: "np-open-panel",
     title: chrome.i18n.getMessage("menuOpenPanel"),
     contexts: ["page", "action"]
   });
 }
 
-chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+chrome.contextMenus?.onClicked?.addListener(async (info, tab) => {
   if (info.menuItemId === "np-site-rules") {
     await chrome.tabs.create({url:chrome.runtime.getURL("ui/options.html#tools")});
     return;
@@ -340,7 +362,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   } catch {}
 });
 
-chrome.commands.onCommand.addListener(async (command, tab) => {
+chrome.commands?.onCommand?.addListener(async (command, tab) => {
   const settings = await readSettings();
   if (settings.safe.enabled) return;
   if (command === "toggle-nopeek") {
@@ -457,3 +479,5 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 });
 
 refreshAllBadges();
+
+})(globalThis.browser || globalThis.chrome);

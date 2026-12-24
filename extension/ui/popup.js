@@ -214,7 +214,7 @@
     if (avatar.dataset.page === pageUrl) return;
     avatar.dataset.page = pageUrl;
     avatar.innerHTML = npIcons.globe;
-    if (!pageUrl) return;
+    if (!pageUrl || !chrome.runtime.getManifest().permissions.includes("favicon")) return;
     const url = new URL(chrome.runtime.getURL("_favicon/"));
     url.searchParams.set("pageUrl", pageUrl);
     url.searchParams.set("size", "32");
