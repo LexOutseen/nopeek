@@ -1,6 +1,6 @@
 # Model provenance and release scope
 
-**NoPeek 1.0.2 is a source release.** The Git tree and its source archive contain no model weights, model manifests, compiled inference bundles or training data. GitHub Actions tests a local build without uploading the result.
+**NoPeek 1.0.2 source and browser packages** The Git tree and its source archive contain no model weights, model manifests, compiled inference bundles or training data. GitHub Actions tests a local build without uploading the result.
 
 ## Sensitive image detection
 
@@ -14,8 +14,6 @@ The [TensorFlow.js models repository](https://github.com/tensorflow/tfjs-models/
 
 The [model manifest](https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json) and five shards are downloaded directly from Google at build time. [SHA-256 pins](../scripts/people-sha256.json) identify the files. The [model zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/tf1_detection_zoo.md) lists SSDLite MobileNet V2. We could not verify a weight-specific redistribution grant for these exact hosted artifacts. Treat binary redistribution as unresolved.
 
-## Maintainer checklist
+## Browser packages
 
-1. Run the source check in a Git checkout and publish the tracked source tree only.
-2. Never attach a built extension directory, store ZIP, model cache or compiled analyzer to this source release.
-3. Before a separate binary release, document permission for the precise weight files, preserve upstream notices and provide corresponding source for that build. Revisit these checks whenever changing a model.
+GitHub release ZIPs include the NSFWJS models and license notices above. They exclude COCO-SSD weights and disable people detection. The full local developer build still includes that model. Run npm ci, npm run build:browsers and then scripts/package-release.ps1 in PowerShell to reproduce the packages from the release tag.
