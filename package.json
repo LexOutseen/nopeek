@@ -1,8 +1,8 @@
 {
   "name": "nopeek-extension",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.1",
   "private": true,
-  "description": "NoPeek — on-device image filter for Chrome",
+  "description": "NoPeek — on-device image filtering for the web",
   "scripts": {
     "build": "node scripts/prepare-model.mjs && node build.mjs && node scripts/make-icons.mjs",
     "sync-swatches": "node scripts/sync-swatches.mjs",

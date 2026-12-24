@@ -1,6 +1,6 @@
 # Model provenance and release scope
 
-**V1.0 is a source release.** The Git tree and its source archive contain no model weights, model manifests, compiled inference bundles or training data. GitHub Actions tests a local build without uploading the result.
+**NoPeek 1.0 Beta 1 is a source release.** The Git tree and its source archive contain no model weights, model manifests, compiled inference bundles or training data. GitHub Actions tests a local build without uploading the result.
 
 ## Sensitive image detection
 

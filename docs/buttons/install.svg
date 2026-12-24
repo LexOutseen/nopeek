@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="46" viewBox="0 0 166 46">
+ <rect x="1" y="1" width="164" height="44" rx="13" fill="#102d28" stroke="#336257"/>
+ <path transform="translate(17 12) scale(.9)" d="M12 6C8 3 5 4 2 4v15q6-2 10 1 4-3 10-1V4q-6-1-10 2v14" fill="none" stroke="#43f5a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="49" y="29" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="16">Install guide</text>
+</svg>

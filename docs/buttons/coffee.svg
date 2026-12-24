@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="235" height="46" viewBox="0 0 235 46">
+ <rect x="1" y="1" width="233" height="44" rx="13" fill="#1bef85" stroke="#16d979"/>
+ <path transform="translate(17 12) scale(.9)" d="M3 9h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2" fill="none" stroke="#052f24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="49" y="29" fill="#052f24" font-family="Arial,sans-serif" font-weight="bold" font-size="16">Support development</text>
+</svg>
