@@ -3,25 +3,25 @@
   <h1>Browse on your terms</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img width="164" height="36" src="docs/buttons/compact/download.png" alt="Download the current source ZIP"></a>
-    <a href="#install"><img width="164" height="36" src="docs/buttons/compact/install.png" alt="Install guide"></a>
-    <a href="#contribute"><img width="164" height="36" src="docs/buttons/compact/contribute.png" alt="Contribute"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium.zip"><img width="164" height="36" src="docs/buttons/plain/download.png" alt="Download Chromium desktop ZIP"></a>
+    <a href="#install"><img width="164" height="36" src="docs/buttons/plain/install.png" alt="Install guide"></a>
+    <a href="#contribute"><img width="164" height="36" src="docs/buttons/plain/contribute.png" alt="Contribute"></a>
   </p>
   <p>
-    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/chrome.png" alt="Chrome setup"></a>
-    <a href="#edge"><img width="164" height="36" src="docs/buttons/compact/edge.png" alt="Edge desktop and mobile setup"></a>
-    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/brave.png" alt="Brave setup"></a>
-    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/opera.png" alt="Opera setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chrome.zip"><img width="164" height="36" src="docs/buttons/plain/chrome.png" alt="Download chrome ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-edge.zip"><img width="164" height="36" src="docs/buttons/plain/edge.png" alt="Download edge ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-brave.zip"><img width="164" height="36" src="docs/buttons/plain/brave.png" alt="Download brave ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-opera.zip"><img width="164" height="36" src="docs/buttons/plain/opera.png" alt="Download opera ZIP"></a>
     <br>
-    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/vivaldi.png" alt="Vivaldi setup"></a>
-    <a href="#chromium-mobile"><img width="164" height="36" src="docs/buttons/compact/chromium.png" alt="Chromium desktop and mobile setup"></a>
-    <a href="#firefox"><img width="164" height="36" src="docs/buttons/compact/firefox.png" alt="Firefox desktop and Android setup"></a>
-    <a href="#safari"><img width="164" height="36" src="docs/buttons/compact/safari.png" alt="Safari macOS and iOS setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-vivaldi.zip"><img width="164" height="36" src="docs/buttons/plain/vivaldi.png" alt="Download vivaldi ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium.zip"><img width="164" height="36" src="docs/buttons/plain/chromium.png" alt="Download chromium ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-firefox.zip"><img width="164" height="36" src="docs/buttons/plain/firefox.png" alt="Download firefox ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-safari.zip"><img width="164" height="36" src="docs/buttons/plain/safari.png" alt="Download safari ZIP"></a>
   </p>
   <p><a href="https://lexoutseen.github.io/nopeek/">Website</a> · <a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/commits/main/">Latest changes</a></p>
 </div>
 
-> **Source download** · [Build NoPeek](#install) before loading it. Choose a browser above for setup instructions.
+**Download ZIP** gives you Chromium desktop. Choose a browser above for its own package, or get [Chromium for Android](https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium-mobile.zip). Firefox is temporary. Safari requires Xcode.
 
 ## Tour
 
@@ -39,9 +39,9 @@
 <table>
 <tr><th>Quick controls</th><th>Nine cover styles</th><th>Dark mode</th></tr>
 <tr>
-<td width="33%"><img src="docs/images/popup.png" alt="Popup showing protection controls"></td>
-<td width="33%"><img src="docs/images/popup-cover.png" alt="Cover choices including blur, pixelation, patterns and custom artwork"></td>
-<td width="33%"><img src="docs/images/dark.png" alt="Dark popup showing AI protection status"></td>
+<td width="33%"><img src="docs/images/popup-active.png" alt="Popup showing protection controls"></td>
+<td width="33%"><img src="docs/images/popup-cover-active.png" alt="Cover choices including blur, pixelation, patterns and custom artwork"></td>
+<td width="33%"><img src="docs/images/dark-active.png" alt="Dark popup showing AI protection status"></td>
 </tr>
 </table>
 
@@ -58,55 +58,18 @@
 
 ## Install
 
-1. [Download NoPeek from main](https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
-2. Install Node.js 22.13.0 with npm 10. Open a terminal in the extracted folder containing **package.json** and run
+Select a browser above and extract its **NoPeek 1.0.2** ZIP. Keep the folder in place. No npm build is needed for packaged downloads.
 
-   ~~~sh
-   npm ci
-   npm run build:browsers
-   ~~~
+| Browser | How to load NoPeek |
+| --- | --- |
+| Chrome, Edge, Brave, Opera, Vivaldi and compatible Chromium browsers | Open the extensions manager, enable **Developer mode**, select **Load unpacked** and choose the folder containing **manifest.json**. Pin NoPeek and refresh your tabs. |
+| [Chromium mobile](https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium-mobile.zip) | Use an Android browser that accepts unpacked MV3 extensions with service workers and offscreen documents. Edge mobile support depends on the version. Chrome on Android cannot load this package. |
+| Firefox desktop | Open **about:debugging#/runtime/this-firefox**, choose **Load Temporary Add-on** and select **manifest.json**. Reload after restarting Firefox. Android requires developer tools or a signed add-on. |
+| Safari | The ZIP contains WebExtension resources. On Mac run **xcrun safari-web-extension-converter** followed by the extracted folder path. Build in Xcode. iOS requires a signed app. |
 
-3. Choose your browser below. Keep the build folder on your device and reload the extension after updates.
+Chrome and Edge share the desktop build with other Chromium browsers. Physical mobile devices and native Safari browsing remain unverified. [Mobile guide](docs/wiki/Mobile.md)
 
-The first build needs internet access. It installs NSFWJS and downloads six COCO-SSD files from Google, checking each file against a pinned SHA-256 hash. The finished extension runs the models locally. See [model provenance](docs/MODELS.md).
-
-<details>
-<summary><strong>What should I see on first launch?</strong></summary>
-
-![NoPeek welcome screen](docs/images/welcome.png)
-
-Open **Settings → Word filters**, add **spoiler**, then enter **Season finale spoiler** in **Test a phrase**. The tester should show a match.
-
-</details>
-
-## Browsers
-
-### Chromium desktop
-
-Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers can use the same **extension/** build when they support Manifest V3, extension service workers and offscreen documents. Chrome and Edge are the tested desktop targets. Optional features vary by browser.
-
-Open your browser's extensions manager, turn on **Developer mode**, choose **Load unpacked** and select **extension/**. Pin NoPeek and refresh the page you want to filter.
-
-### Edge
-
-**Desktop** · Follow [Chromium desktop](#chromium-desktop) using **edge://extensions**.<br>
-**Mobile** · Check [Chromium mobile](#chromium-mobile) for Android build requirements. Installation depends on the Edge version and available extension APIs. Edge on a physical phone remains unverified.
-
-### Chromium mobile
-
-Use **dist/chromium-mobile/** on Android browsers that accept unpacked Manifest V3 extensions and support service workers and offscreen documents. This build removes desktop-specific permissions, shortcuts and the side panel. See the [Android setup guide](docs/wiki/Mobile.md) for Yandex Browser and other compatible browsers.
-
-Mobile emulation passed in Edge's Chromium engine at 320, 360, 390 and 430 px. Chrome on Android and iOS cannot install this source ZIP. Check your browser's extension support before downloading.
-
-### Firefox
-
-On desktop open **about:debugging#/runtime/this-firefox**, choose **Load Temporary Add-on** and select **dist/firefox/manifest.json**. Grant site access and refresh the page. This build was tested as a temporary desktop add-on. [Firefox for Android setup](docs/wiki/Mobile.md#firefox-android-developer-test) requires developer tools or a signed add-on.
-
-### Safari
-
-Use **dist/safari/** to [generate an Xcode project](docs/wiki/Installation.md#safari-for-mac) on a Mac. The macOS and iOS targets compiled without signing. Installation on iPhone or iPad requires a signed app. [Mobile setup](docs/wiki/Mobile.md)
-
-**Test coverage** · Firefox and WebKit engine checks cover touch controls, filtering and local AI. Native Safari browsing and physical Android and iOS devices still need verification.
+**Included** · Local sensitive-image checks, custom word filters, site rules and image covers. The optional people detector is excluded from the packages. [Model details](docs/MODELS.md)
 
 ## Privacy and limitations
 
@@ -118,10 +81,14 @@ Covering an image does not stop the site from downloading it. AI can miss sensit
 
 Found a missed image, a layout issue or a browser compatibility gap? [Check existing issues](https://github.com/LexOutseen/nopeek/issues) or open a report with the browser version, protection level, expected result and steps to reproduce. Use a synthetic example and redact any personal details. For sensitive security reports, follow [SECURITY.md](SECURITY.md).
 
+### Build locally
+
+With Node.js 22.13.0 and npm 10, run **npm ci** and **npm run build:browsers** from the repository root. The developer build downloads and verifies additional model files.
+
 ### Make a change
 
 1. Start a working branch from **main**. Collaborators with write access can push commits directly to that branch and open a pull request into **main**. If you do not have write access, [open an issue](https://github.com/LexOutseen/nopeek/issues/new) with your proposed change or a link to a patch for review.
-2. Follow the [build steps](#install). Edit **extension/** for controls and page filtering, **src/** for AI processing, or **scripts/** for tests and build tools. Rebuild after changing analysis code.
+2. Follow the [build steps](#build-locally). Edit **extension/** for controls and page filtering, **src/** for AI processing, or **scripts/** for tests and build tools. Rebuild after changing analysis code.
 3. Run the checks below from the repository root. Browser tests use temporary profiles and local fixtures. You can set **NP_BROWSER** to a compatible executable instead of installing Playwright Chromium.
 
 ~~~sh
@@ -143,6 +110,6 @@ Original code is licensed under [GPL-3.0-only](LICENSE). Artwork, branding, mode
 <div align="center">
   <img src="extension/assets/brand.webp" width="62" alt="NoPeek mascot">
   <p><strong>NoPeek by Outseen Digital</strong><br>Maintained by <a href="https://github.com/LexOutseen">@LexOutseen</a></p>
-  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img width="164" height="36" src="docs/buttons/compact/bug.png" alt="Report a bug"></a>
-  <a href="https://buymeacoffee.com/outseendigital"><img width="164" height="36" src="docs/buttons/compact/coffee.png" alt="Support development"></a>
+  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img width="164" height="36" src="docs/buttons/plain/bug.png" alt="Report a bug"></a>
+  <a href="https://buymeacoffee.com/outseendigital"><img width="164" height="36" src="docs/buttons/plain/coffee.png" alt="Support development"></a>
 </div>
