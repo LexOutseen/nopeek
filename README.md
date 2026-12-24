@@ -3,20 +3,20 @@
   <h1>Browse on your terms</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img width="152" height="30" src="docs/buttons/slim/download.png" alt="Download the current source ZIP"></a>
-    <a href="#install"><img width="152" height="30" src="docs/buttons/slim/install.png" alt="Install guide"></a>
-    <a href="#contribute"><img width="152" height="30" src="docs/buttons/slim/contribute.png" alt="Contribute"></a>
+    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img width="164" height="36" src="docs/buttons/compact/download.png" alt="Download the current source ZIP"></a>
+    <a href="#install"><img width="164" height="36" src="docs/buttons/compact/install.png" alt="Install guide"></a>
+    <a href="#contribute"><img width="164" height="36" src="docs/buttons/compact/contribute.png" alt="Contribute"></a>
   </p>
   <p>
-    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/chrome.png" alt="Chrome setup"></a>
-    <a href="#edge"><img width="152" height="30" src="docs/buttons/slim/edge.png" alt="Edge desktop and mobile setup"></a>
-    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/brave.png" alt="Brave setup"></a>
-    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/opera.png" alt="Opera setup"></a>
+    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/chrome.png" alt="Chrome setup"></a>
+    <a href="#edge"><img width="164" height="36" src="docs/buttons/compact/edge.png" alt="Edge desktop and mobile setup"></a>
+    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/brave.png" alt="Brave setup"></a>
+    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/opera.png" alt="Opera setup"></a>
     <br>
-    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/vivaldi.png" alt="Vivaldi setup"></a>
-    <a href="#chromium-mobile"><img width="152" height="30" src="docs/buttons/slim/chromium.png" alt="Chromium desktop and mobile setup"></a>
-    <a href="#firefox"><img width="152" height="30" src="docs/buttons/slim/firefox.png" alt="Firefox desktop and Android setup"></a>
-    <a href="#safari"><img width="152" height="30" src="docs/buttons/slim/safari.png" alt="Safari macOS and iOS setup"></a>
+    <a href="#chromium-desktop"><img width="164" height="36" src="docs/buttons/compact/vivaldi.png" alt="Vivaldi setup"></a>
+    <a href="#chromium-mobile"><img width="164" height="36" src="docs/buttons/compact/chromium.png" alt="Chromium desktop and mobile setup"></a>
+    <a href="#firefox"><img width="164" height="36" src="docs/buttons/compact/firefox.png" alt="Firefox desktop and Android setup"></a>
+    <a href="#safari"><img width="164" height="36" src="docs/buttons/compact/safari.png" alt="Safari macOS and iOS setup"></a>
   </p>
   <p><a href="https://lexoutseen.github.io/nopeek/">Website</a> · <a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/commits/main/">Latest changes</a></p>
 </div>
@@ -143,6 +143,6 @@ Original code is licensed under [GPL-3.0-only](LICENSE). Artwork, branding, mode
 <div align="center">
   <img src="extension/assets/brand.webp" width="62" alt="NoPeek mascot">
   <p><strong>NoPeek by Outseen Digital</strong><br>Maintained by <a href="https://github.com/LexOutseen">@LexOutseen</a></p>
-  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img width="152" height="30" src="docs/buttons/slim/bug.png" alt="Report a bug"></a>
-  <a href="https://buymeacoffee.com/outseendigital"><img width="152" height="30" src="docs/buttons/slim/coffee.png" alt="Support development"></a>
+  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img width="164" height="36" src="docs/buttons/compact/bug.png" alt="Report a bug"></a>
+  <a href="https://buymeacoffee.com/outseendigital"><img width="164" height="36" src="docs/buttons/compact/coffee.png" alt="Support development"></a>
 </div>
