@@ -1,22 +1,27 @@
 <div align="center">
   <a href="#install"><img src="docs/images/banner.jpg" width="100%" alt="NoPeek — Browse on your terms. Hide unwanted images."></a>
-  <h1>NoPeek · 1.0 Beta 2</h1>
+  <h1>NoPeek</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/LexOutseen/nopeek/archive/refs/tags/v1.0.0-beta.2.zip"><img src="docs/buttons/download.svg" alt="Download beta source ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img src="docs/buttons/download.svg" alt="Download the current source ZIP"></a>
     <a href="#install"><img src="docs/buttons/install.svg" alt="Install guide"></a>
     <a href="#contribute"><img src="docs/buttons/contribute.svg" alt="Contribute"></a>
   </p>
   <p>
-    <a href="#browsers"><img src="docs/buttons/chrome.svg" alt="Chrome beta"></a>
-    <a href="#browsers"><img src="docs/buttons/edge.svg" alt="Edge tested"></a>
-    <a href="#browsers"><img src="docs/buttons/firefox.svg" alt="Firefox beta"></a>
-    <a href="#browsers"><img src="docs/buttons/safari.svg" alt="Safari preview"></a>
+    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/chrome.svg" alt="Chrome setup"></a>
+    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/edge.svg" alt="Edge setup"></a>
+    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/brave.svg" alt="Brave setup"></a>
+    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/opera.svg" alt="Opera setup"></a>
+    <br>
+    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/vivaldi.svg" alt="Vivaldi setup"></a>
+    <a href="#chromium-mobile"><img width="22%" src="docs/buttons/chromium.svg" alt="Chromium desktop and mobile setup"></a>
+    <a href="#firefox"><img width="22%" src="docs/buttons/firefox.svg" alt="Firefox desktop and Android setup"></a>
+    <a href="#safari"><img width="22%" src="docs/buttons/safari.svg" alt="Safari macOS and iOS setup"></a>
   </p>
-  <p><a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
+  <p><a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/commits/main/">Latest changes</a></p>
 </div>
 
-> **Get the beta from GitHub.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
+> **Download from the main branch.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
 
 ## Tour
 
@@ -53,7 +58,7 @@
 
 ## Install
 
-1. [Download NoPeek 1.0 Beta 2](https://github.com/LexOutseen/nopeek/archive/refs/tags/v1.0.0-beta.2.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
+1. [Download NoPeek from main](https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
 2. Install Node.js 22.13.0 with npm 10. Open a terminal in the extracted folder containing **package.json** and run
 
    ~~~sh
@@ -61,9 +66,7 @@
    npm run build:browsers
    ~~~
 
-3. For Firefox or Safari, follow the [platform guide](docs/wiki/Installation.md). For Chrome or Edge, open <code>chrome://extensions</code> in Chrome or <code>edge://extensions</code> in Edge.
-4. Enable **Developer mode**, click **Load unpacked**, and select the **extension/** folder inside the project.
-5. Pin NoPeek, choose your protection level and refresh any pages you already had open.
+3. Choose your browser below. Keep the build folder on your device and reload the extension after updates.
 
 The first build needs internet access. It installs NSFWJS and downloads six COCO-SSD files from Google, checking each file against a pinned SHA-256 hash. The finished extension runs the models locally. See [model provenance](docs/MODELS.md).
 
@@ -78,16 +81,27 @@ Open **Settings → Word filters**, add **spoiler**, then enter **Season finale 
 
 ## Browsers
 
-| Browser | Availability |
-| --- | --- |
-| Google Chrome 116+ | Desktop beta via Load unpacked |
-| Microsoft Edge | Desktop beta tested locally on Windows |
-| Mozilla Firefox | Desktop beta tested as a temporary add-on. Load **dist/firefox/manifest.json**. |
-| Apple Safari | Developer preview in **dist/safari/**. Requires Xcode on macOS. |
-| Firefox for Android | Experimental build. Developer installation only. |
-| Safari on iPhone and iPad | Requires a signed iOS target. |
+### Chromium desktop
 
-Touch controls and layouts were tested at 320–430 px in Firefox and WebKit. Unsigned macOS and iOS targets compiled in Xcode. Physical phones and native Safari browsing still need verification. [Mobile setup](docs/wiki/Mobile.md) · The side panel is available on supporting browsers. [Help with browser support](#contribute).
+Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers can use the same **extension/** build when they support Manifest V3, extension service workers and offscreen documents. Chrome and Edge are the tested desktop targets. Optional features vary by browser.
+
+Open your browser's extensions manager, turn on **Developer mode**, choose **Load unpacked** and select **extension/**. Pin NoPeek and refresh the page you want to filter.
+
+### Chromium mobile
+
+Use **dist/chromium-mobile/** on Android browsers that accept unpacked Manifest V3 extensions and support service workers and offscreen documents. This build removes desktop-specific permissions, shortcuts and the side panel. See the [Android setup guide](docs/wiki/Mobile.md) for Yandex Browser and other compatible browsers.
+
+Mobile emulation passed in Edge's Chromium engine at 320, 360, 390 and 430 px. Chrome on Android and iOS cannot install this source ZIP. Check your browser's extension support before downloading.
+
+### Firefox
+
+On desktop open **about:debugging#/runtime/this-firefox**, choose **Load Temporary Add-on** and select **dist/firefox/manifest.json**. Grant site access and refresh the page. This build was tested as a temporary desktop add-on. [Firefox for Android setup](docs/wiki/Mobile.md#firefox-android-developer-test) requires developer tools or a signed add-on.
+
+### Safari
+
+Use **dist/safari/** to [generate an Xcode project](docs/wiki/Installation.md#safari-for-mac) on a Mac. The macOS and iOS targets compiled without signing. Installation on iPhone or iPad requires a signed app. [Mobile setup](docs/wiki/Mobile.md)
+
+**Test coverage** · Firefox and WebKit engine checks cover touch controls, filtering and local AI. Native Safari browsing and physical Android and iOS devices still need verification.
 
 ## Privacy and limitations
 
@@ -101,13 +115,14 @@ Found a missed image, a layout issue or a browser compatibility gap? [Check exis
 
 ### Make a change
 
-1. [Fork NoPeek](https://github.com/LexOutseen/nopeek/fork), clone your fork and create a branch from **main**.
+1. Clone [this repository](https://github.com/LexOutseen/nopeek) and create a working branch from **main**. Collaborators with write access can push commits directly to that branch and open a pull request into **main**. If you do not have write access, [open an issue](https://github.com/LexOutseen/nopeek/issues/new) with your proposed change or a link to a patch for review.
 2. Follow the [build steps](#install). Edit **extension/** for controls and page filtering, **src/** for AI processing, or **scripts/** for tests and build tools. Rebuild after changing analysis code.
 3. Run the checks below from the repository root. Browser tests use temporary profiles and local fixtures. You can set **NP_BROWSER** to a compatible executable instead of installing Playwright Chromium.
 
 ~~~sh
 npx playwright install chromium firefox webkit
 npm run test:engines
+npm run test:mobile
 npm test
 npm run test:load
 npm run test:ui

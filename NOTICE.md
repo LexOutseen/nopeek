@@ -12,3 +12,5 @@ Outseen Digital reserves the NoPeek name, mascot and logo. Onboarding artwork an
 - Lucide SVGs retain their [notice](extension/assets/lucide-LICENSE.txt). [Plus Jakarta Sans](extension/assets/fonts/plus-jakarta-sans-LICENSE.txt) and [JetBrains Mono](extension/assets/fonts/jetbrains-mono-LICENSE.txt) retain their SIL Open Font License texts.
 
 Retain generated bundle notices when distributing a build. Include the corresponding source for the version distributed.
+
+Browser logos in the README are from [browser-logos](https://github.com/alrra/browser-logos). They identify the corresponding browsers. All marks belong to their respective owners and do not imply endorsement.

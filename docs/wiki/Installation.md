@@ -1,4 +1,4 @@
-# Install the beta
+# Install NoPeek
 
 [Home](Home.md) · [Mobile](Mobile.md) · [Troubleshooting](Troubleshooting.md)
 
@@ -11,17 +11,17 @@ npm run build:browsers
 
 The first build downloads model files. Keep the project folder after installation. Only load code you trust.
 
-## Chrome and Edge
+## Chromium desktop
 
-Go to chrome://extensions or edge://extensions. Enable **Developer mode**, click **Load unpacked** and select **extension/**. After rebuilding, click Reload and refresh open pages.
+Open the extensions manager in Chrome, Edge, Brave, Opera, Vivaldi or another compatible Chromium browser. The desktop build requires Manifest V3, service workers and offscreen documents. For Android, see [Chromium mobile](Mobile.md#chromium-on-android). Enable **Developer mode**, click **Load unpacked** and select **extension/**. After rebuilding, click Reload and refresh open pages.
 
 ## Firefox desktop
 
-Open about:debugging#/runtime/this-firefox. Choose **Load Temporary Add-on** and select **dist/firefox/manifest.json**. Grant website access, then reload the test page. Temporary installation ends at restart. Normal installation requires signing. The experimental Firefox build uses a background page instead of Chrome's side panel and offscreen APIs.
+Open about:debugging#/runtime/this-firefox. Choose **Load Temporary Add-on** and select **dist/firefox/manifest.json**. Grant website access, then reload the test page. Temporary installation ends at restart. Normal installation requires signing. The Firefox build uses a background page instead of Chrome's side panel and offscreen APIs.
 
 ## Safari for Mac
 
-The experimental **dist/safari/** folder contains WebExtension resources. To create an app, use Xcode on a Mac with the Safari web extension converter.
+The **dist/safari/** folder contains WebExtension resources. To create an app, use Xcode on a Mac with the Safari web extension converter.
 
 ~~~sh
 xcrun safari-web-extension-converter dist/safari

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="244" height="46" viewBox="0 0 244 46">
  <rect x="1" y="1" width="242" height="44" rx="13" fill="#1bef85" stroke="#16d979"/>
  <path transform="translate(17 12) scale(.9)" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="#052f24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
- <text x="49" y="29" fill="#052f24" font-family="Arial,sans-serif" font-weight="bold" font-size="16">Download beta source</text>
+ <text x="49" y="29" fill="#052f24" font-family="Arial,sans-serif" font-weight="bold" font-size="16">Download from GitHub</text>
 </svg>

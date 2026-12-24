@@ -6,9 +6,19 @@ Phone-width layouts and touch controls can be exercised in an emulator. A mobile
 
 | Target | How to try it |
 | --- | --- |
-| Firefox for Android | Experimental developer build. Use Firefox Android remote debugging and web-ext with a connected test device. A regular install needs a signed add-on. |
-| Safari on iPhone or iPad | Experimental WebExtension resources. Convert on a Mac and run a signed iOS app target from Xcode. Enable the extension in Safari settings and allow website access. |
+| Chromium on Android | Use **dist/chromium-mobile/** where the browser supports unpacked extensions, MV3 service workers and offscreen documents. |
+| Firefox for Android | Developer build. Use Firefox Android remote debugging and web-ext with a connected test device. A regular install needs a signed add-on. |
+| Safari on iPhone or iPad | WebExtension resources. Convert on a Mac and run a signed iOS app target from Xcode. Enable the extension in Safari settings and allow website access. |
 | Chrome for Android and iOS | No supported installation path for this desktop extension ZIP. |
+
+## Chromium on Android
+
+1. Run [the build](Installation.md) on a computer. Copy the entire **dist/chromium-mobile/** directory to the phone, including the model files.
+2. In Yandex Browser for Android, open **browser://extensions**, enable Developer mode and use the unpacked extension loader to select **manifest.json** inside that directory. See [Yandex developer instructions](https://www.yandex.com/support/browser-mobile-android-phone/en/personal-settings/extensions).
+3. In other Chromium browsers, use their local extension loader if available. Store-only browsers cannot load this folder.
+4. Allow site access and follow the device checklist below. Check AI separately with a local photo. Loading the popup alone does not confirm support for offscreen processing.
+
+The compact build passed touch, layout and inference checks in Chromium mobile emulation. Yandex and other Android browsers still need device testing.
 
 ## Firefox Android developer test
 

@@ -1,6 +1,6 @@
 # NoPeek  •  User guide
 
-**Start here**  ·  [Install the beta](Installation.md)  ·  [Mobile browsers](Mobile.md)  ·  [Troubleshooting](Troubleshooting.md)
+**Start here**  ·  [Install NoPeek](Installation.md)  ·  [Mobile browsers](Mobile.md)  ·  [Troubleshooting](Troubleshooting.md)
 
 NoPeek covers images while you browse. For a first test, open a regular website, choose **Everything** in the popup and reload. Pictures should be covered. Switch back to **Explicit + suggestive** after testing.
 

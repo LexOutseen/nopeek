@@ -3,7 +3,7 @@
   "name": "__MSG_appName__",
   "short_name": "NoPeek",
   "description": "__MSG_appDesc__",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "icons": {
@@ -85,5 +85,5 @@
       ]
     }
   ],
-  "version_name": "1.0 Beta 2"
+  "version_name": "1.0.2"
 }
