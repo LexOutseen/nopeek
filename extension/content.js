@@ -326,6 +326,39 @@
         if (r.bottom <= 0 || r.top >= innerHeight) restore(el);
       }
     },{capture:true,passive:true});
+    // Some touch browsers omit click on replaced images. Intercept only
+    // deliberate taps on covers, leaving scrolling and pinch zoom alone.
+    let tap, previousTap;
+    document.addEventListener("touchstart", event => {
+      tap = null;
+      if (event.touches.length !== 1 || state.eff?.gesture === "hold") return;
+      const el = findCovered(event.composedPath()[0]);
+      if (!el) return;
+      const {clientX:x, clientY:y, identifier:id} = event.touches[0];
+      tap = {el,x,y,id,start:event.timeStamp};
+    }, {capture:true,passive:true});
+    document.addEventListener("touchmove", event => {
+      if (!tap) return;
+      const t = event.touches[0];
+      if (event.touches.length !== 1 || Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>10) tap=null;
+    }, {capture:true,passive:true});
+    document.addEventListener("touchcancel", () => {tap=null;previousTap=null},true);
+    document.addEventListener("touchend", event => {
+      const current = tap;
+      tap = null;
+      if (!current || event.touches.length || !event.cancelable || event.timeStamp-current.start>500) return;
+      const t = event.changedTouches[0];
+      if (!t || t.identifier !== current.id || Math.hypot(t.clientX-current.x,t.clientY-current.y)>10) return;
+      if (findCovered(event.composedPath()[0]) !== current.el) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (state.eff.gesture === "double" && (previousTap?.el !== current.el || event.timeStamp-previousTap.time>400)) {
+        previousTap={el:current.el,time:event.timeStamp};
+        return;
+      }
+      previousTap=null;
+      revealElement(current.el);
+    }, {capture:true,passive:false});
     document.addEventListener("click", onDocumentClick, true);
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
@@ -1161,6 +1194,8 @@
   }
 
   function onPointerOver(event) {
+    // Changing hover UI during a touch can consume the first tap in WebKit.
+    if (event.pointerType === "touch") return;
     const el = findCovered(event.target);
     if (el) {
       showBadge(el);

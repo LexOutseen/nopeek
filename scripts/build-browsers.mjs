@@ -18,6 +18,9 @@ for(const target of ["firefox","safari"]){
     },gecko_android:{strict_min_version:"142.0"}};
   } else {
     delete m.commands;
+    delete m.background.persistent;
+    delete m.options_ui.open_in_tab;
+    delete m.content_scripts[0].match_about_blank;
   }
   await mkdir(out,{recursive:true});
   await cp("extension",out,{recursive:true,filter:p=>!p.endsWith("analyzer.html")});

@@ -27,7 +27,7 @@ The experimental **dist/safari/** folder contains WebExtension resources. To cre
 xcrun safari-web-extension-converter dist/safari
 ~~~
 
-Review the converter warnings and signing settings. Build and run the macOS target, enable NoPeek in Safari Settings → Extensions and grant website access. [Apple development guide](https://developer.apple.com/documentation/safariservices/converting-a-web-extension-for-safari)
+Review the converter warnings and signing settings. Build and run the macOS target, enable NoPeek in Safari Settings → Extensions and grant website access. [Apple development guide](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari)
 
 ## Updates
 

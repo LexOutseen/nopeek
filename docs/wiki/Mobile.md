@@ -27,4 +27,4 @@ web-ext run -s dist/firefox -t firefox-android --android-device DEVICE_ID --fire
 3. Rotate the device. Check the popup, cover drawer, settings search and word filters.
 4. Test a small local image, switch apps, return and repeat. Report browser and OS versions, any issue with memory or controls, and redacted screenshots.
 
-Use a test profile. Disable debugging when finished. Real-device validation is pending.
+Use a test profile. Disable debugging when finished. The unsigned iOS app and extension compiled in Xcode. Real-device validation is pending.

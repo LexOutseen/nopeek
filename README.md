@@ -13,7 +13,7 @@
     <a href="#browsers"><img src="docs/buttons/firefox.svg" alt="Firefox beta"></a>
     <a href="#browsers"><img src="docs/buttons/safari.svg" alt="Safari preview"></a>
   </p>
-  <p><a href="docs/wiki/Home.md">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/fariyaraza621/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
+  <p><a href="https://github.com/fariyaraza621/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/fariyaraza621/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
 </div>
 
 > **Get the beta from GitHub.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
@@ -87,7 +87,7 @@ Open **Settings → Word filters**, add **spoiler**, then enter **Season finale 
 | Firefox for Android | Experimental build. Developer installation only. |
 | Safari on iPhone and iPad | Requires a signed iOS target. |
 
-Touch controls and layouts were tested at 320–430 px in Firefox and WebKit. Physical phones and native Safari browsing still need verification. [Mobile setup](docs/wiki/Mobile.md) · The side panel is available on supporting browsers. [Help with browser support](#contribute).
+Touch controls and layouts were tested at 320–430 px in Firefox and WebKit. Unsigned macOS and iOS targets compiled in Xcode. Physical phones and native Safari browsing still need verification. [Mobile setup](docs/wiki/Mobile.md) · The side panel is available on supporting browsers. [Help with browser support](#contribute).
 
 ## Privacy and limitations
 

@@ -19,6 +19,8 @@ for (const engine of [firefox, webkit]) {
     await page.route("**/*",route=>{
       const url = new URL(route.request().url());
       if (url.origin !== "https://local.test") return route.abort();
+      if (url.pathname === "/gallery") return route.fulfill({contentType:"text/html",
+        body:'<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/content.css"><img width="220" height="160" src="/assets/brand.webp" alt="A spoiler"><script src="/lib/core.js"></script><script src="/content.js"></script>'});
       if (url.pathname === "/background.html") return route.fulfill({contentType:"text/html",
         body:'<!doctype html><body>'+manifest.background.scripts.map(s=>'<script src="/'+s+'"></script>').join("")});
       const path = resolve(dir,"."+url.pathname);
@@ -27,7 +29,7 @@ for (const engine of [firefox, webkit]) {
     });
     await page.addInitScript(({manifest,messages})=>{
       const event={addListener(){}};
-      const data={};
+      const data=location.pathname==="/gallery"?{settings:{enabled:true,hideAll:true,gesture:"click",hideOnLeave:false}}:{};
       const local={get(key,cb){cb?.(data);return Promise.resolve(data)},async set(v){Object.assign(data,v)}};
       window.browser=window.chrome={
         storage:{local,onChanged:event},
@@ -58,6 +60,20 @@ for (const engine of [firefox, webkit]) {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),target+" settings "+width);
     }
     console.log(target,"touch controls, covers and phrase test passed");
+    await page.goto("https://local.test/gallery");
+    await page.waitForSelector('img[data-np="all"]');
+    await page.locator("img").evaluate(img=>{
+      for (const [type,y] of [["touchstart",50],["touchmove",130],["touchend",50]]) {
+        const e=new Event(type,{bubbles:true,cancelable:true});
+        const point={clientX:60,clientY:y,identifier:7};
+        Object.assign(e,{touches:type==="touchend"?[]:[point],changedTouches:[point]});
+        img.dispatchEvent(e);
+      }
+    });
+    assert.equal(await page.locator("img").getAttribute("data-np"),"all");
+    await page.locator('img').tap();
+    await page.waitForSelector('img:not([data-np])');
+    console.log(target,"tap-to-reveal passed");
     await page.goto("https://local.test/background.html");
     const jpeg=readFileSync("test/fixtures/portrait.jpg").toString("base64");
     const result=await page.evaluate(dataUrl=>new Promise(resolve=>window.receive({
@@ -65,6 +81,6 @@ for (const engine of [firefox, webkit]) {
     },{},resolve)),"data:image/jpeg;base64,"+jpeg);
     assert(result?.ok && result.nsfw.Neutral>0,JSON.stringify(result));
     assert.deepEqual(errors,[]);
-    console.log(target,"local image classification passed",result.backend);
+    console.log(target,"local image classification passed",result.ms+"ms");
   } finally {await browser.close()}
 }
