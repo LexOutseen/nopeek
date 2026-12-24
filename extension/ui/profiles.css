@@ -1,0 +1,95 @@
+#section-tools{--pf:#17634e;--tint:#dfefe8;--line:#dedfd9;--well:#f8f9fa}
+.dark #section-tools{--pf:var(--accent-green);--tint:var(--raised);--line:var(--hair);--well:var(--raised)}
+#section-tools :is(h2,h3,p){margin:0;line-height:1.5}
+#section-tools h2{font-size:21px;letter-spacing:-.7px}
+#section-tools h3{font-size:16px;letter-spacing:-.35px}
+#section-tools p{font-size:13px;color:var(--muted);margin-top:5px}
+#section-tools button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;background:var(--tint);color:var(--pf);font-weight:700;font-size:13px;border-radius:10px;cursor:pointer}
+#section-tools button[hidden]{display:none}
+#section-tools button:hover:not(:disabled){filter:brightness(.94)}
+#section-tools :disabled{opacity:.58;cursor:default}
+#section-tools svg{width:17px;height:17px;flex:none}
+#section-tools .pf-banner{display:flex;align-items:center;gap:24px;padding:30px 32px;background:linear-gradient(115deg,#143c34,#265b4a);color:#fff;border-radius:22px;overflow:hidden}
+#section-tools .pf-banner h2{color:#b8ead8;font-size:13px;letter-spacing:.1px}
+#section-tools .pf-banner p{color:#d8eee6;max-width:370px}
+#section-tools #remaining{color:white;font-size:23px;letter-spacing:-.6px;font-weight:750;font-variant-numeric:tabular-nums}
+.pf-dial{display:grid;place-items:center;flex:none;width:90px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#214d40 60%,transparent 61%),repeating-conic-gradient(#ade4cb 0 2deg,transparent 2deg 10deg);box-shadow:0 0 0 12px #ffffff07}
+#section-tools .pf-dial svg{width:38px;height:38px;stroke-width:1.5}
+.pf-times,.pf-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pf-times{margin-left:auto;flex:none}
+#section-tools .pf-times button{border-radius:24px;background:#f7e6ce;color:#243d33;padding-inline:13px}
+#section-tools .pf-times button:hover{background:white}
+#section-tools .pf-times svg{width:13px}
+.pf-head{margin:32px 0 16px}
+.pf-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#section-tools .pf-presets button{display:grid;position:relative;text-align:left;grid-template-columns:24px 1fr 21px;padding:20px;background:var(--card);color:var(--text);gap:9px;align-content:start;border-radius:16px}
+.pf-presets strong{font-size:15px}
+#section-tools .pf-presets button>svg{width:21px;height:21px;color:var(--pf)}
+.pf-presets span{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--muted);line-height:1.55;font-weight:500}
+.pf-presets i{display:grid;place-items:center;border-radius:50%;background:var(--well);height:21px;color:transparent}
+#section-tools .pf-presets [aria-pressed=true]{background:var(--tint);color:var(--pf)}
+#section-tools [aria-pressed=true] span{color:inherit}
+#section-tools [aria-pressed=true] i{background:var(--pf);color:var(--card)}
+#section-tools :is(input:not([type=checkbox]),select){background:var(--well);color:var(--text);font:inherit;border:1px solid var(--line);padding:9px 11px;min-width:0;min-height:40px;border-radius:9px}
+#section-tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--pf);cursor:pointer;flex:none}
+#section-tools input[type=number]{width:88px}
+#section-tools #rules label{overflow-wrap:anywhere;padding-top:8px}
+#section-tools #rules button{background:transparent;color:var(--violet)}
+#section-tools #export,#section-tools #rule button{background:var(--pf);color:var(--card)}
+@media(max-width:1100px){
+ #section-tools .pf-banner{display:grid;grid-template-columns:auto 1fr;gap:14px 28px}
+ .pf-dial{grid-row:span 2}
+ .pf-times{margin:0}
+}
+@media(max-width:825px){
+ .pf-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ #section-tools .pf-banner{padding:20px;display:block}
+ .pf-dial{display:none}
+ .pf-times{margin-top:18px}
+ #section-tools .pf-times button{flex:1;padding:8px;gap:4px;white-space:nowrap}
+ #section-tools #remaining{font-size:19px}
+ .pf-presets{grid-template-columns:1fr;gap:7px}
+ #section-tools .pf-presets button{padding:14px;gap:4px 10px}
+ .pf-presets span{grid-column:2/4}
+}
+
+/* Routines and browsing preferences */
+.pf-list{container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pf-row{display:flex;flex-direction:column;gap:20px;min-width:0;background:var(--card);border-radius:18px;padding:24px}
+.pf-row:has(#rule,.pf-actions){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}
+.pf-row header{display:flex;align-items:flex-start;gap:13px}
+.pf-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--pf);background:color-mix(in srgb,currentColor 13%,transparent)}
+#section-tools .pf-icon svg{width:21px;height:21px}
+#section-tools .pf-row h3{font-size:17px}
+.pf-fields{display:grid;gap:12px;min-width:0;margin-top:auto}
+.pf-row:has(#rule,.pf-actions) .pf-fields{margin:0}
+.pf-fields label,.pf-pair{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;font-size:13px;font-weight:650}
+.pf-pair label{flex:1;align-items:stretch;flex-direction:column;gap:6px}
+#section-tools .pf-fields>label :is(select,input[type=number]){width:46%;max-width:190px}
+#section-tools .pf-fields select{padding-inline-end:33px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23868f97' stroke-width='2'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat;background-size:16px}
+.pf-fields label:has(input[type=checkbox]){background:var(--well);border-radius:11px;padding:13px 14px;cursor:pointer;flex:1}
+.pf-fields label:has(input[type=checkbox]:enabled):hover{background:var(--raised-hover)}
+#section-tools .pf-fields input[type=checkbox]{margin:0}
+.pf-row:has([data-pref=hideFeeds]) .pf-fields{flex:1;grid-template-rows:repeat(2,1fr)}
+#rule{display:grid;grid-template-columns:minmax(0,1fr) 145px auto;gap:10px;font-size:13px}
+#rules:empty{display:none}
+#section-tools #rules label{border-top:1px solid var(--hair)}
+.pf-actions{justify-content:flex-end}
+@container(max-width:800px){
+ .pf-row,.pf-row:has(#rule,.pf-actions){grid-column:1/-1;display:flex;align-items:stretch;padding:20px}
+ .pf-actions{justify-content:flex-start}
+}
+@container(max-width:490px){
+ #rule{grid-template-columns:minmax(0,1fr) auto}
+ #rule input{grid-column:1/-1}
+ .pf-fields>label:not(:has(input[type=checkbox])){flex-direction:column;align-items:stretch;gap:6px}
+ #section-tools .pf-fields>label :is(select,input[type=number]){width:100%;max-width:none}
+ .pf-row,.pf-row:has(#rule,.pf-actions){padding:16px}
+ .pf-actions button{flex:auto}
+}
+@container(max-width:320px){
+ .pf-pair{align-items:stretch;flex-direction:column}
+ #rule{grid-template-columns:minmax(0,1fr)}
+}

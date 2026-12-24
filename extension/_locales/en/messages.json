@@ -1,0 +1,1093 @@
+{
+  "optTools": {
+    "message": "Profiles & focus"
+  },
+  "optToolsLede": {
+    "message": "Set a routine, change how you peek, or save a backup."
+  },
+  "optActivity": {
+    "message": "Activity"
+  },
+  "optActivityLede": {
+    "message": "See how often NoPeek checked or covered images in the last seven days."
+  },
+  "appName": {
+    "message": "NoPeek — Hide Images & NSFW Shield"
+  },
+  "appDesc": {
+    "message": "Hide sensitive images using local AI, word filters and customizable covers."
+  },
+  "cmdToggle": {
+    "message": "Turn NoPeek on or off"
+  },
+  "cmdReveal": {
+    "message": "Reveal this page for now"
+  },
+  "menuHideImage": {
+    "message": "NoPeek: hide this image"
+  },
+  "menuRevealImage": {
+    "message": "NoPeek: reveal this image"
+  },
+  "menuPauseSite": {
+    "message": "NoPeek: pause on this site"
+  },
+  "reasonAll": {
+    "message": "Hidden by Hide all"
+  },
+  "reasonWord": {
+    "message": "Matched “$1”"
+  },
+  "reasonPeople": {
+    "message": "Person detected"
+  },
+  "reasonChecking": {
+    "message": "Checking this image"
+  },
+  "reasonManual": {
+    "message": "Hidden by you"
+  },
+  "reasonHidden": {
+    "message": "Hidden by NoPeek"
+  },
+  "labelPorn": {
+    "message": "Explicit content"
+  },
+  "labelSexy": {
+    "message": "Suggestive content"
+  },
+  "labelHentai": {
+    "message": "Hentai"
+  },
+  "labelDrawing": {
+    "message": "Drawn adult content"
+  },
+  "badgeLocked": {
+    "message": "Safe Mode keeps this hidden"
+  },
+  "badgeChecking": {
+    "message": "Checking on your device…"
+  },
+  "badgeReveal": {
+    "message": "Click to reveal"
+  },
+  "badgeHide": {
+    "message": "Hide"
+  },
+  "toastSafeLocked": {
+    "message": "Safe Mode keeps images hidden"
+  },
+  "toastRevealedAll": {
+    "message": "Page revealed. Click NoPeek to restore."
+  },
+  "toastResumed": {
+    "message": "Protection restored"
+  },
+  "toastAiDown": {
+    "message": "On-device AI is unavailable. Keyword filters still work."
+  },
+  "popBrandSub": {
+    "message": "On-device AI"
+  },
+  "popSafeBanner": {
+    "message": "Safe Mode is on — changes are locked."
+  },
+  "popManage": {
+    "message": "Manage"
+  },
+  "popHeroLabel": {
+    "message": "Protection"
+  },
+  "popSectionLevel": {
+    "message": "Protection level"
+  },
+  "popBlocked": {
+    "message": "Hidden"
+  },
+  "popScanned": {
+    "message": "Scanned"
+  },
+  "popAiChecked": {
+    "message": "AI checks"
+  },
+  "popStatusOn": {
+    "message": "You’re covered"
+  },
+  "popStatusOff": {
+    "message": "Protection off"
+  },
+  "popStatusPaused": {
+    "message": "Site paused"
+  },
+  "popStatusSafe": {
+    "message": "Safe Mode"
+  },
+  "popStatusProtected": {
+    "message": "Protected"
+  },
+  "popStatusNoFilters": {
+    "message": "No filters on"
+  },
+  "popDetailPaused": {
+    "message": "Filters are off on this website."
+  },
+  "popDetailInactive": {
+    "message": "Filters are inactive"
+  },
+  "popDetailProfile": {
+    "message": "$1 profile"
+  },
+  "popDetailPeople": {
+    "message": "People filter"
+  },
+  "popDetailAll": {
+    "message": "All media covered"
+  },
+  "popOffPill": {
+    "message": "Off"
+  },
+  "popSafePill": {
+    "message": "Locked"
+  },
+  "popPausedPill": {
+    "message": "Paused"
+  },
+  "popShield": {
+    "message": "Shield first"
+  },
+  "popShieldHint": {
+    "message": "Keep images hidden during analysis."
+  },
+  "popPresetAdult": {
+    "message": "Adult"
+  },
+  "popPresetGore": {
+    "message": "Gore"
+  },
+  "popPresetViolence": {
+    "message": "Violence"
+  },
+  "popPresetDrugs": {
+    "message": "Drugs"
+  },
+  "popPresetGambling": {
+    "message": "Gambling"
+  },
+  "popPresetWeapons": {
+    "message": "Weapons"
+  },
+  "popPresetScary": {
+    "message": "Scary"
+  },
+  "popPresetSuggestive": {
+    "message": "Suggestive"
+  },
+  "popSiteActive": {
+    "message": "NoPeek is active here."
+  },
+  "popSitePaused": {
+    "message": "Protection is paused on this site."
+  },
+  "popPauseSite": {
+    "message": "Pause here"
+  },
+  "popResumeSite": {
+    "message": "Resume"
+  },
+  "popNoSite": {
+    "message": "This page"
+  },
+  "popNoSiteHint": {
+    "message": "Site controls aren’t available here."
+  },
+  "popReveal": {
+    "message": "Reveal this page"
+  },
+  "popRestore": {
+    "message": "Restore protection"
+  },
+  "popRescan": {
+    "message": "Rescan page"
+  },
+  "popAiPaused": { "message": "AI protection paused" },
+  "popAiReady": {
+    "message": "AI protection active"
+  },
+  "popAiLoading": {
+    "message": "AI loading"
+  },
+  "popAiIdle": {
+    "message": "AI idle"
+  },
+  "popAiOff": {
+    "message": "AI off"
+  },
+  "popToastRevealed": {
+    "message": "Page revealed"
+  },
+  "popToastResumed": {
+    "message": "Protection restored"
+  },
+  "popToastRescanned": {
+    "message": "Page rescanned"
+  },
+  "popOnPill": {
+    "message": "Active"
+  },
+  "popEnableTitle": {
+    "message": "Turn protection on or off"
+  },
+  "popEnableAria": {
+    "message": "Enable NoPeek"
+  },
+  "popProfiles": {
+    "message": "Profiles"
+  },
+  "popShieldLabel": {
+    "message": "Hide while checking"
+  },
+  "popViewActivity": {
+    "message": "View weekly activity"
+  },
+  "popSupportPrefix": {
+    "message": "Support"
+  },
+  "popAiStateTitle": {
+    "message": "Open image detection settings"
+  },
+  "popAiError": {
+    "message": "AI error"
+  },
+  "popFocusTitle": {
+    "message": "Profiles and focus timer"
+  },
+  "popProfileCustom": {
+    "message": "Custom"
+  },
+  "popProfileStandard": {
+    "message": "Standard"
+  },
+  "popProfileStrict": {
+    "message": "Strict"
+  },
+  "popProfileFamily": {
+    "message": "Family"
+  },
+  "popProfileFocus": {
+    "message": "Focus"
+  },
+  "popProfileReading": {
+    "message": "Reading"
+  },
+  "optThemeUseLight": {
+    "message": "Use light theme"
+  },
+  "optThemeUseDark": {
+    "message": "Use dark theme"
+  },
+  "optGroupSetup": {
+    "message": "Setup"
+  },
+  "optGroupPrivacy": {
+    "message": "More"
+  },
+  "optGeneral": {
+    "message": "Protection overview"
+  },
+  "optGeneralLede": {
+    "message": "Choose what to hide. Changes save automatically and apply to open pages."
+  },
+  "optAI": {
+    "message": "Image detection"
+  },
+  "optAILede": {
+    "message": "Choose which pictures to hide and try your settings on an image."
+  },
+  "optWords": {
+    "message": "Word filters"
+  },
+  "optWordsLede": {
+    "message": "Cover images when their labels, filenames or nearby text contain words you choose."
+  },
+  "optSafe": {
+    "message": "Safe Mode"
+  },
+  "optSafeLede": {
+    "message": "Keep protection on and require a PIN to change settings."
+  },
+  "optSites": {
+    "message": "Websites"
+  },
+  "optSitesLede": {
+    "message": "Pause filtering for a website you trust, or turn it back on."
+  },
+  "optAbout": {
+    "message": "About NoPeek"
+  },
+  "optAboutLede": {
+    "message": "Version details, support and credits."
+  },
+  "optLockBanner": {
+    "message": "Safe Mode is on. Unlock it to change your settings."
+  },
+  "optUnlock": {
+    "message": "Unlock"
+  },
+  "sidePrivacyTitle": {
+    "message": "Private by design"
+  },
+  "sidePrivacyBody": {
+    "message": "Local analysis. No account or analytics."
+  },
+  "commonSaved": {
+    "message": "Saved"
+  },
+  "commonAdd": {
+    "message": "Add"
+  },
+  "commonRemove": {
+    "message": "Remove"
+  },
+  "generalProofTitle": {
+    "message": "Your images stay private"
+  },
+  "generalProofBody": {
+    "message": "NoPeek checks images in your browser. It may request a copy from the original website."
+  },
+  "generalProtectionTitle": {
+    "message": "Enable protection"
+  },
+  "generalProtectionHint": {
+    "message": "Turn filtering on or off across websites."
+  },
+  "generalReveal": {
+    "message": "Allow peeking"
+  },
+  "generalRevealHint": {
+    "message": "Open a covered image using your chosen gesture."
+  },
+  "generalShield": {
+    "message": "Hide while checking"
+  },
+  "generalShieldHint": {
+    "message": "Keep images hidden until the scan finishes."
+  },
+  "generalHideAll": {
+    "message": "Hide everything"
+  },
+  "generalHideAllHint": {
+    "message": "Cover eligible media even when no filter matches."
+  },
+  "generalFiltersTitle": {
+    "message": "What to cover"
+  },
+  "generalFiltersHint": {
+    "message": "Turn each media type on or off."
+  },
+  "generalImages": {
+    "message": "Images"
+  },
+  "generalImagesHint": {
+    "message": "Every image element on the page."
+  },
+  "generalBackgrounds": {
+    "message": "Background images"
+  },
+  "generalBackgroundsHint": {
+    "message": "CSS backgrounds on page elements."
+  },
+  "generalVideos": {
+    "message": "Videos"
+  },
+  "generalVideosHint": {
+    "message": "Never interrupts a video that is already playing."
+  },
+  "generalSmall": {
+    "message": "Small images"
+  },
+  "generalSmallHint": {
+    "message": "Include smaller images. Detection also depends on the minimum scan size."
+  },
+  "generalShortcutsTitle": {
+    "message": "Keyboard shortcuts"
+  },
+  "generalShortcutsHint": {
+    "message": "Works while a page is focused."
+  },
+  "generalShortcutToggle": {
+    "message": "Toggle NoPeek"
+  },
+  "generalShortcutToggleHint": {
+    "message": "Turn protection on or off instantly."
+  },
+  "generalShortcutReveal": {
+    "message": "Reveal page"
+  },
+  "generalShortcutRevealHint": {
+    "message": "Reveal everything until you restore protection."
+  },
+  "aiProofTitle": {
+    "message": "How image checks work"
+  },
+  "aiProofBody": {
+    "message": "The models run in your browser. Results can be wrong. Test an image below to see how your settings work."
+  },
+  "aiNsfwTitle": {
+    "message": "Sensitive images"
+  },
+  "aiNsfwHint": {
+    "message": "Choose the types of images you want to hide."
+  },
+  "aiSensitivity": {
+    "message": "Sensitivity"
+  },
+  "aiStrict": {
+    "message": "Strict"
+  },
+  "aiBalanced": {
+    "message": "Balanced"
+  },
+  "aiRelaxed": {
+    "message": "Relaxed"
+  },
+  "aiStrictHint": {
+    "message": "Catches more; may also hide some safe images."
+  },
+  "aiBalancedHint": {
+    "message": "A balanced default for everyday browsing."
+  },
+  "aiRelaxedHint": {
+    "message": "Fewer false positives; may miss borderline images."
+  },
+  "aiCategories": {
+    "message": "Categories to hide"
+  },
+  "aiCatPorn": {
+    "message": "Explicit"
+  },
+  "aiCatSexy": {
+    "message": "Suggestive"
+  },
+  "aiCatHentai": {
+    "message": "Hentai"
+  },
+  "aiCatDrawing": {
+    "message": "Drawings"
+  },
+  "aiCatNeutral": {
+    "message": "Neutral"
+  },
+  "aiPeopleTitle": {
+    "message": "People detection"
+  },
+  "aiPeopleHint": {
+    "message": "Finds people in photos, even when filenames and alt text say nothing."
+  },
+  "aiPeopleThreshold": {
+    "message": "Confidence threshold"
+  },
+  "aiPeopleRangeHint": {
+    "message": "Higher values need stronger evidence before an image is hidden."
+  },
+  "aiEngineTitle": {
+    "message": "Detection status"
+  },
+  "aiEngineHint": {
+    "message": "Models load only when needed and stay warm in memory."
+  },
+  "aiWarmTitle": {
+    "message": "Load detection models"
+  },
+  "aiWarmHint": {
+    "message": "Get the models ready before you browse."
+  },
+  "aiWarmButton": {
+    "message": "Load now"
+  },
+  "aiWarmLoading": {
+    "message": "Warming up…"
+  },
+  "aiWarmDone": {
+    "message": "AI is ready"
+  },
+  "aiWarmFailed": {
+    "message": "Could not start the AI engine"
+  },
+  "aiTestTitle": {
+    "message": "Test an image"
+  },
+  "aiTestHint": {
+    "message": "Choose a file to see what the image filters detect."
+  },
+  "aiTestPrompt": {
+    "message": "Drop an image here"
+  },
+  "aiTestHint2": {
+    "message": "The image is analyzed inside this browser and never leaves your device."
+  },
+  "aiTestPick": {
+    "message": "Choose an image"
+  },
+  "aiTestAnalyzing": {
+    "message": "Analyzing on your device…"
+  },
+  "aiTestFailed": {
+    "message": "Could not analyze this image"
+  },
+  "aiTestNotImage": {
+    "message": "Please choose an image file."
+  },
+  "aiTestTooLarge": {
+    "message": "That image is larger than 15 MB."
+  },
+  "aiTestPreviewTitle": {
+    "message": "Analyzed locally"
+  },
+  "aiTestFlagged": {
+    "message": "Would hide it · $1 at $2"
+  },
+  "aiTestClean": {
+    "message": "Would leave it visible"
+  },
+  "aiStatusReady": {
+    "message": "Ready"
+  },
+  "aiStatusLoading": {
+    "message": "Loading"
+  },
+  "aiStatusIdle": {
+    "message": "Idle"
+  },
+  "aiStatusOff": {
+    "message": "AI off"
+  },
+  "wordsTitle": {
+    "message": "Keyword matching"
+  },
+  "wordsHint": {
+    "message": "Choose a topic or add your own words. Matching happens before image detection."
+  },
+  "wordsPresets": {
+    "message": "Presets"
+  },
+  "wordsCustom": {
+    "message": "Your words"
+  },
+  "wordsCustomPlaceholder": {
+    "message": "Add a word or phrase"
+  },
+  "wordsCustomEmpty": {
+    "message": "No custom words yet."
+  },
+  "wordsTooLong": {
+    "message": "Keep words under 64 characters."
+  },
+  "wordsDuplicate": {
+    "message": "That word is already on the list."
+  },
+  "wordsSourcesTitle": {
+    "message": "Where to look"
+  },
+  "wordsSourcesHint": {
+    "message": "Choose which parts of a page can trigger a match."
+  },
+  "wordsSourceAlt": {
+    "message": "Alt and title text"
+  },
+  "wordsSourceAltHint": {
+    "message": "Accessibility labels on images and videos."
+  },
+  "wordsSourceUrl": {
+    "message": "File names and URLs"
+  },
+  "wordsSourceUrlHint": {
+    "message": "Check file names and image addresses."
+  },
+  "wordsSourceContext": {
+    "message": "Nearby context"
+  },
+  "wordsSourceContextHint": {
+    "message": "Check captions, links and page labels."
+  },
+  "wordsTesterTitle": {
+    "message": "Try a phrase"
+  },
+  "wordsTesterHint": {
+    "message": "See which of your active words would match a piece of text."
+  },
+  "wordsTesterPlaceholder": {
+    "message": "Type a caption, file name or sentence"
+  },
+  "wordsTesterEmpty": {
+    "message": "Type something to test your filters."
+  },
+  "wordsTesterHit": {
+    "message": "Matched: $1"
+  },
+  "wordsTesterClean": {
+    "message": "No keyword match in this text."
+  },
+  "safeSetupHint": {
+    "message": "Use 4 to 12 digits. You’ll need this PIN to turn Safe Mode off."
+  },
+  "safePinNew": {
+    "message": "New PIN"
+  },
+  "safePinConfirm": {
+    "message": "Confirm PIN"
+  },
+  "safePin": {
+    "message": "PIN"
+  },
+  "safeEnable": {
+    "message": "Turn on Safe Mode"
+  },
+  "safeLockedHint": {
+    "message": "Enter your PIN to access the turn-off controls."
+  },
+  "safeUnlock": {
+    "message": "Continue"
+  },
+  "safeDisable": {
+    "message": "Turn off Safe Mode"
+  },
+  "safeSetupTitle": {
+    "message": "Create a PIN"
+  },
+  "safeManageTitle": {
+    "message": "Manage Safe Mode"
+  },
+  "safeDisableTitle": {
+    "message": "Turn off protection lock"
+  },
+  "safeRevealTitle": {
+    "message": "Temporary reveals"
+  },
+  "safeRevealHint": {
+    "message": "Let individual images be revealed for 10 seconds at a time for the next 5 minutes. Safe Mode stays on."
+  },
+  "safeRevealAllow": {
+    "message": "Allow 10-second reveals for 5 minutes"
+  },
+  "safeRevealToast": {
+    "message": "Individual reveals enabled for five minutes"
+  },
+  "safeDisableHint": {
+    "message": "Enter your PIN again to confirm. Your previous settings will apply."
+  },
+  "safeRuleReveal": {
+    "message": "Blocks peeking and the Reveal page action."
+  },
+  "safeRuleStrict": {
+    "message": "Applies strict filtering to all media and turns on every word list."
+  },
+  "safeRuleSites": {
+    "message": "Locks settings and ignores pauses on individual websites."
+  },
+  "safeRulesTitle": {
+    "message": "What Safe Mode does"
+  },
+  "safeOffTitle": {
+    "message": "Safe Mode is off"
+  },
+  "safeOffText": {
+    "message": "Anyone using this browser can change protection settings."
+  },
+  "safeOnLocked": {
+    "message": "Safe Mode is locked"
+  },
+  "safeOnLockedText": {
+    "message": "Protection stays on, even on paused websites."
+  },
+  "safeOnUnlocked": {
+    "message": "Safe Mode is still on"
+  },
+  "safeOnUnlockedText": {
+    "message": "Your settings stay locked until you turn Safe Mode off."
+  },
+  "safePinInvalid": {
+    "message": "Use 4 to 12 digits."
+  },
+  "safePinMismatch": {
+    "message": "The PINs do not match."
+  },
+  "safeIncorrect": {
+    "message": "That PIN is not correct."
+  },
+  "safeEnabledToast": {
+    "message": "Safe Mode is on"
+  },
+  "safeDisabledToast": {
+    "message": "Safe Mode is off"
+  },
+  "safeUnlockedToast": {
+    "message": "PIN verified"
+  },
+  "sitesTitle": {
+    "message": "Site rules"
+  },
+  "sitesHint": {
+    "message": "Paused sites skip NoPeek entirely. Safe Mode ignores these rules."
+  },
+  "siteActive": {
+    "message": "NoPeek is active here."
+  },
+  "sitesPausedBadge": {
+    "message": "Paused"
+  },
+  "sitesResume": {
+    "message": "Resume"
+  },
+  "sitesPause": {
+    "message": "Pause"
+  },
+  "sitesAddTitle": {
+    "message": "Website address"
+  },
+  "sitesAddPlaceholder": {
+    "message": "example.com"
+  },
+  "sitesInvalid": {
+    "message": "Enter a valid website host, like example.com."
+  },
+  "sitesPausedTitle": {
+    "message": "Paused sites"
+  },
+  "sitesEmpty": {
+    "message": "No paused sites."
+  },
+  "sitesNoSite": {
+    "message": "No website open"
+  },
+  "sitesNoSiteHint": {
+    "message": "Open a website in another tab to use site controls."
+  },
+  "aboutHeroText": {
+    "message": "A calmer web, filtered on your own machine."
+  },
+  "aboutPrivacyTitle": {
+    "message": "Privacy, in plain terms"
+  },
+  "aboutPrivacyHint": {
+    "message": "NoPeek is built to work without a backend."
+  },
+  "aboutLocalTitle": {
+    "message": "AI stays here"
+  },
+  "aboutLocalBody": {
+    "message": "The bundled models analyze images in your browser. No data goes to a cloud classifier."
+  },
+  "aboutUploadTitle": {
+    "message": "Image requests"
+  },
+  "aboutUploadBody": {
+    "message": "NoPeek may fetch an image from its original host for analysis. The request omits credentials. The host can see your IP address and the image URL."
+  },
+  "aboutStorageTitle": {
+    "message": "Local settings"
+  },
+  "aboutStorageBody": {
+    "message": "Your preferences, site rules, PIN verifier and counters stay in local browser storage. Exported backups exclude PINs and activity."
+  },
+  "aboutPlaybackTitle": {
+    "message": "Playback comes first"
+  },
+  "aboutPlaybackBody": {
+    "message": "Video is never hidden while it is playing. A playing video is left alone so streaming never breaks."
+  },
+  "aboutVersion": {
+    "message": "Version"
+  },
+  "aboutStorageUsed": {
+    "message": "Storage used"
+  },
+  "aboutEngine": {
+    "message": "Engine"
+  },
+  "aboutEyebrow": {
+    "message": "About the extension"
+  },
+  "aboutNoApi": {
+    "message": "No API keys"
+  },
+  "aboutResetTitle": {
+    "message": "Reset NoPeek"
+  },
+  "aboutResetHint": {
+    "message": "Restore default preferences. Disable Safe Mode first to make changes."
+  },
+  "aboutResetButton": {
+    "message": "Reset settings"
+  },
+  "aboutResetConfirm": {
+    "message": "Reset all NoPeek settings? This cannot be undone."
+  },
+  "aboutResetDone": {
+    "message": "Settings reset"
+  },
+  "welcomeTitle": {
+    "message": "Hide what you don't want to see."
+  },
+  "welcomeBody": {
+    "message": "NoPeek hides NSFW images, people, and anything you name. The AI runs on this device."
+  },
+  "welcomeStep1": {
+    "message": "Turn on protection"
+  },
+  "welcomeStep1Body": {
+    "message": "Pick a level: explicit only, explicit plus suggestive, or everything."
+  },
+  "welcomeStep2": {
+    "message": "Tune what gets hidden"
+  },
+  "welcomeStep2Body": {
+    "message": "Choose the cover style, tune the AI, and build your own word list."
+  },
+  "welcomeStep3": {
+    "message": "Lock it with Safe Mode"
+  },
+  "welcomeStep3Body": {
+    "message": "Set a PIN so protection cannot be switched off or revealed."
+  },
+  "welcomeSkip": {
+    "message": "Not now"
+  },
+  "welcomeStart": {
+    "message": "Start protected"
+  },
+  "levelOff": {
+    "message": "Off"
+  },
+  "levelOffShort": {
+    "message": "Off"
+  },
+  "levelOffHint": {
+    "message": "Nothing gets hidden"
+  },
+  "levelOffBody": {
+    "message": "NoPeek stays out of the way. Everything loads normally until you choose a level."
+  },
+  "levelExplicit": {
+    "message": "Explicit only"
+  },
+  "levelExplicitShort": {
+    "message": "Explicit"
+  },
+  "levelExplicitHint": {
+    "message": "Porn, nudity, graphic content"
+  },
+  "levelExplicitBody": {
+    "message": "Covers clear sexual and graphic images. Fitness, news and everyday photos stay visible."
+  },
+  "levelSuggestive": {
+    "message": "Explicit + suggestive"
+  },
+  "levelSuggestiveShort": {
+    "message": "Suggestive"
+  },
+  "levelSuggestiveHint": {
+    "message": "Also lingerie, swimwear, intimate shots"
+  },
+  "levelSuggestiveBody": {
+    "message": "Adds lingerie, swimwear and intimate product shoots. The sensible everyday default."
+  },
+  "levelEverything": {
+    "message": "Everything"
+  },
+  "levelEverythingShort": {
+    "message": "Everything"
+  },
+  "levelEverythingHint": {
+    "message": "Cover every image on the page"
+  },
+  "levelEverythingBody": {
+    "message": "All images are covered. Click one, or use Reveal, when you want to look."
+  },
+  "popCoverShort": {
+    "message": "Cover style"
+  },
+  "popQCoverHelp": {
+    "message": "Choose a cover."
+  },
+  "popSectionSite": {
+    "message": "This page"
+  },
+  "popSupport": {
+    "message": "Outseen Digital"
+  },
+  "popSupportTitle": {
+    "message": "Support Outseen Digital — opens a new tab"
+  },
+  "popMoreSettings": {
+    "message": "Settings"
+  },
+  "coverCustom": {
+    "message": "Your image"
+  },
+  "optCover": {
+    "message": "Image covers"
+  },
+  "optCoverLede": {
+    "message": "Choose what you see in place of a hidden image."
+  },
+  "coverTitle": {
+    "message": "Cover styles"
+  },
+  "coverHint": {
+    "message": "Hover to preview a style or select it to apply."
+  },
+  "coverFallbackHint": {
+    "message": "Video previews use blur. When pixels are unavailable, NoPeek uses the default cover."
+  },
+  "coverPreviewLabel": {
+    "message": "Cover preview"
+  },
+  "coverCustomTitle": {
+    "message": "Your own cover image"
+  },
+  "coverCustomHint": {
+    "message": "NoPeek keeps it on this device and paints it over hidden pictures. A logo, a texture or a flat colour all work."
+  },
+  "coverCustomPick": {
+    "message": "Choose an image"
+  },
+  "coverCustomUse": {
+    "message": "Use as cover"
+  },
+  "coverCustomRemove": {
+    "message": "Remove image"
+  },
+  "coverCustomEmpty": {
+    "message": "No image chosen yet."
+  },
+  "coverCustomLoaded": {
+    "message": "Saved on this device — nothing is uploaded."
+  },
+  "coverCustomDone": {
+    "message": "Cover image saved"
+  },
+  "coverNotImage": {
+    "message": "Choose a PNG, JPEG, WebP or GIF file"
+  },
+  "coverTooLarge": {
+    "message": "That image is too large. Pick one under 8 MB."
+  },
+  "coverFailed": {
+    "message": "That image could not be read"
+  },
+  "generalAdvancedTitle": {
+    "message": "Media and keyboard shortcuts"
+  },
+  "generalLevelTitle": {
+    "message": "Protection level"
+  },
+  "aiSkinTitle": {
+    "message": "Skin exposure"
+  },
+  "aiSkinHint": {
+    "message": "Use the amount of exposed skin as an extra clue for suggestive images."
+  },
+  "aiSkinRatio": {
+    "message": "Bare skin in frame"
+  },
+  "aiSkinRatioHint": {
+    "message": "Lower the percentage to hide more images."
+  },
+  "popPresetIntimate": {
+    "message": "Intimate & lingerie"
+  },
+  "reasonSkin": {
+    "message": "Suggestive framing"
+  },
+  "popOpenPanel": {
+    "message": "Open in sidebar"
+  },
+  "popPanelFailed": {
+    "message": "Couldn’t open the sidebar here."
+  },
+  "aboutBuiltBy": {
+    "message": "Brought to you by"
+  },
+  "aboutTagOffline": {
+    "message": "On-device AI"
+  },
+  "aboutTagAccounts": {
+    "message": "No accounts"
+  },
+  "aboutSupportTitle": {
+    "message": "Support the developer"
+  },
+  "aboutSupportFoot": {
+    "message": "NoPeek is free to use. A donation helps keep it maintained."
+  },
+  "aboutDevRole": {
+    "message": "Independent privacy software studio"
+  },
+  "aboutDevBody": {
+    "message": "NoPeek is designed, built and maintained by Outseen Digital. No accounts, no ad tech, no image uploads — just a careful filter that runs on your device."
+  },
+  "aboutDonate": {
+    "message": "Donate"
+  },
+  "aboutDonateOpened": {
+    "message": "Donate page opened in a new tab."
+  },
+  "aboutDonateNote": {
+    "message": "Donate and more extensions both open ex.outseendigital.com in a new tab."
+  },
+  "aboutMoreExtensions": {
+    "message": "More extensions"
+  },
+  "aboutOpenPanel": {
+    "message": "Open in sidebar"
+  },
+  "aboutCreditsTitle": {
+    "message": "Credits"
+  },
+  "aboutCreditsHint": {
+    "message": "The tools behind the filters, icons and typography."
+  },
+  "aboutCreditNsfw": {
+    "message": "NSFWJS + MobileNetV2"
+  },
+  "aboutCreditNsfwBody": {
+    "message": "Detects explicit and suggestive content without leaving the browser."
+  },
+  "aboutCreditPeople": {
+    "message": "COCO-SSD"
+  },
+  "aboutCreditPeopleBody": {
+    "message": "Finds people in images so you can hide them too."
+  },
+  "aboutCreditRuntime": {
+    "message": "TensorFlow.js"
+  },
+  "aboutCreditRuntimeBody": {
+    "message": "Runs the models locally using WebGL or the CPU."
+  },
+  "menuOpenPanel": {
+    "message": "Open NoPeek in sidebar"
+  },
+  "optPrivacy": {
+    "message": "Privacy"
+  },
+  "optPrivacyLede": {
+    "message": "Learn what stays in your browser and when websites receive image requests."
+  },
+  "coverMidnight": { "message": "Midnight" },
+  "coverAurora": { "message": "Aurora" },
+  "coverRipples": { "message": "Ripples" },
+  "coverStripes": { "message": "Stripes" },
+  "coverDefault": {
+    "message": "NoPeek"
+  },
+  "coverBlur": {
+    "message": "Blur"
+  },
+  "coverDots": {
+    "message": "Dark dots"
+  },
+  "coverPixelate": {
+    "message": "Pixelate"
+  }
+}

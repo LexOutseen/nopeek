@@ -1,0 +1,85 @@
+/* NoPeek — media covering rules. Flat fills only; page layout is never altered. */
+img.np-blur,
+video.np-blur {
+  filter: blur(var(--np-radius,28px)) saturate(0.7) brightness(0.88) !important;
+  transition: filter 160ms ease !important;
+}
+
+img.np-check,
+video.np-check {
+  filter: blur(32px) brightness(0.9) !important;
+}
+
+img.np-mask {
+  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+  background-color: #0e1018 !important;
+  background-image: var(--np-fill, none) !important;
+  background-size: var(--np-fit, cover) !important;
+  background-repeat: var(--np-repeat, no-repeat) !important;
+  background-position: center !important;
+  image-rendering: var(--np-render, auto) !important;
+  cursor: pointer !important;
+}
+
+video.np-mask {
+  filter: blur(34px) brightness(0.55) !important;
+  cursor: pointer !important;
+}
+
+.np-bg-host {
+  position: relative !important;
+}
+
+.np-bg-blur::after,
+.np-bg-cover::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  pointer-events: none !important;
+}
+
+.np-bg-blur::after {
+  backdrop-filter: blur(24px) saturate(0.7) !important;
+  background-color: rgba(11, 15, 19, 0.22) !important;
+}
+
+.np-bg-cover::after {
+  image-rendering: var(--np-render,auto) !important;
+  background-color: #0e1018 !important;
+  background-image: var(--np-fill, none) !important;
+  background-size: var(--np-fit, cover) !important;
+  background-repeat: var(--np-repeat, no-repeat) !important;
+  background-position: center !important;
+  image-rendering: var(--np-render, auto) !important;
+}
+
+.np-bg-blur,
+.np-bg-cover {
+  cursor: pointer !important;
+}
+
+html.np-prehide img,
+html.np-prehide video {
+  filter: blur(30px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.np-blur,
+  video.np-blur {
+    transition: none !important;
+  }
+}
+
+html:not([data-np-policy]) :is(img,video),
+html[data-np-policy="shield"] :is(img,video):not([data-np-seen]),
+img.np-check,video.np-check {opacity:0!important;transition:none!important}
+html[data-np-focus="youtube.com"] :is(ytd-browse[page-subtype="home"],ytd-watch-next-secondary-results-renderer),
+html[data-np-focus="instagram.com"] main [role="feed"],
+html[data-np-focus="facebook.com"] [role="feed"],
+html[data-np-focus="x.com"] :is([data-testid="sidebarColumn"],[aria-label="Timeline: Your Home Timeline"]),
+html[data-np-focus="reddit.com"] shreddit-feed,
+html[data-np-focus="pinterest.com"] [data-test-id="homefeed-feed"],
+html[data-np-short="youtube.com"] :is(ytd-reel-shelf-renderer,ytd-rich-shelf-renderer[is-shorts],ytm-shorts-lockup-view-model,a[href^="/shorts/"]),
+html[data-np-short="instagram.com"] :is(a[href^="/reel/"],a[href="/reels/"]),
+html[data-np-short="facebook.com"] a[href*="/reel/"] {display:none!important}

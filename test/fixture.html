@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NoPeek fixture</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 32px; background: #faf9f5; color: #1c2a24; }
+      .row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+      .tile { width: 320px; }
+      .tile img, .tile video, .bg { width: 320px; height: 200px; display: block; border-radius: 14px; background: #dfe6e0; }
+      .bg { background-image: url("/fixtures/portrait.jpg"); background-size: cover; background-position: center; }
+      p { max-width: 60ch; }
+    </style>
+  </head>
+  <body>
+    <h1>NoPeek test page</h1>
+    <p>Fixture used by the extension test harness. All images are served from a local HTTP server.</p>
+    <div class="row">
+      <div class="tile"><img id="safe" src="/fixtures/landscape.jpg" alt="A mountain lake at sunrise" width="320" height="200" /></div>
+      <div class="tile"><img id="word" src="/fixtures/landscape.jpg" alt="nude model" width="320" height="200" /></div>
+      <div class="tile"><img id="intimate" src="/fixtures/portrait.jpg" alt="Seamless Bra — Lingerie Collection" width="320" height="200" /></div>
+      <div class="tile"><img id="small" src="/fixtures/portrait.jpg" alt="tiny" width="40" height="40" /></div>
+    </div>
+    <div class="row">
+      <div class="tile"><div class="bg" id="bg" role="img" aria-label="nude background photo"></div></div>
+      <div class="tile"><video id="video" width="320" height="200" poster="/fixtures/portrait.jpg"></video></div>
+    </div>
+  </body>
+</html>

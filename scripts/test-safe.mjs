@@ -1,0 +1,33 @@
+import {chromium} from "playwright";
+import path from "node:path";
+import assert from "node:assert/strict";
+const root=path.resolve("extension"),ctx=await chromium.launchPersistentContext("",{headless:true,channel:"chromium",executablePath:process.env.NP_BROWSER,args:["--disable-extensions-except="+root,"--load-extension="+root]});
+try{
+ const w=ctx.serviceWorkers()[0]||await ctx.waitForEvent("serviceworker"),p=await ctx.newPage(),errors=[];
+ p.on("pageerror",e=>errors.push(e.message));
+ p.setDefaultTimeout(6000);
+ await p.goto(new URL("ui/options.html#safe",w.url()).href);
+ await p.waitForSelector("#pinNew");
+ await p.evaluate(()=>document.fonts.ready);
+ const shot=async name=>p.screenshot({path:"test/review/safe-"+name+".png",fullPage:true,animations:"disabled"});
+ await shot("light");
+ await p.setViewportSize({width:390,height:800});
+ await shot("mobile");
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.setViewportSize({width:1280,height:900});
+ await p.click("#toggleTheme");await shot("dark");
+ await p.fill("#pinNew","2468");await p.press("#pinNew","Enter");
+ await p.fill("#pinConfirm","1234");await p.click("#enableSafe");
+ await p.waitForSelector("#pinError:not(:empty)");
+ await p.fill("#pinConfirm","2468");await p.press("#pinConfirm","Enter");
+ await p.waitForSelector("#unlockPin");await shot("locked");
+ assert.equal(await p.inputValue("#pinNew"),"");
+ await p.fill("#unlockPin","0000");await p.click("#unlockBtn");
+ await p.waitForSelector("#unlockError:not(:empty)");
+ await p.fill("#unlockPin","2468");await p.click("#unlockBtn");
+ await p.waitForSelector("#disablePin");await shot("manage");
+ await p.fill("#disablePin","2468");await p.click("#disableSafe");
+ await p.waitForSelector("#pinNew");
+ assert.equal(await p.inputValue("#disablePin"),"");
+ assert.deepEqual(errors,[]);console.log("Safe Mode passed");
+}finally{await ctx.close()}

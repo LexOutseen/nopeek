@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NoPeek</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="profiles.css" />
+    <link rel="stylesheet" href="words.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body class="options">
+    <div class="shell">
+      <aside class="side">
+        <div class="side-brand" id="sideBrand"></div>
+        <nav class="side-nav" id="navigation" aria-label="Settings pages">
+          <div class="side-group"><p class="side-group-label">Protection</p>
+            <button type="button" class="side-link" data-target="general"><span>Overview</span></button>
+            <button type="button" class="side-link" data-target="cover"><span>Image covers</span></button>
+            <button type="button" class="side-link" data-target="ai"><span>Image detection</span></button>
+            <button type="button" class="side-link" data-target="words"><span>Word filters</span></button>
+          </div>
+          <div class="side-group"><p class="side-group-label">Preferences</p>
+            <button type="button" class="side-link" data-target="tools"><span>Profiles & focus</span></button>
+            <button type="button" class="side-link" data-target="sites"><span>Websites</span></button>
+            <button type="button" class="side-link" data-target="safe"><span>Safe Mode</span></button>
+          </div>
+          <div class="side-group"><p class="side-group-label">Information</p>
+            <button type="button" class="side-link" data-target="activity"><span>Activity</span></button>
+            <button type="button" class="side-link" data-target="privacy"><span>Privacy</span></button>
+            <button type="button" class="side-link" data-target="about"><span>About NoPeek</span></button>
+          </div>
+          <div class="side-footer">
+            <button class="sidebar-status" id="localStatus"><span id="sideProofMark"></span><span><strong>Local processing</strong><small>How privacy works</small></span></button>
+            <div class="side-share">
+              <button type="button" id="shareNoPeek" title="Share with friends" aria-label="Share with friends">
+                <svg aria-hidden="true" class="lucide lucide-share-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /> </svg>
+                <span>Share with friends</span>
+              </button>
+              <input id="shareLink" readonly hidden aria-label="Copy NoPeek link">
+            </div>
+          </div>
+        </nav>
+      </aside>
+      <div class="content-frame">
+      <main class="main">
+        <header class="page-head">
+          <div class="page-intro">
+            <h1 id="sectionTitle" tabindex="-1"></h1>
+            <p class="lede" id="sectionLede"></p>
+          </div>
+          <div class="topline">
+            <button id="navOpen" aria-controls="navigation" aria-expanded="false">Menu</button>
+            <div id="finder" role="search" aria-label="Settings">
+              <div class="query" id="findSetting">
+                <input type="search" id="searchSettings" aria-label="Search settings" placeholder="Search settings" autocomplete="off" aria-controls="matches">
+                <kbd aria-hidden="true">/</kbd>
+                <button id="closeSearch" aria-label="Close search" hidden>Close</button>
+              </div>
+              <div id="matches" hidden></div>
+            </div>
+          </div>
+          <span class="save-feedback" role="status" id="saveState"><span data-i18n="commonSaved"></span></span>
+        </header>
+
+        <div class="lock-banner" id="lockBanner" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="10" width="14.8" height="10.2" rx="2.8" /><path d="M8.4 10V7.4a3.6 3.6 0 0 1 7.2 0V10" /></svg>
+          <span class="grow" data-i18n="optLockBanner"></span>
+          <button type="button" id="lockUnlock" data-i18n="optUnlock"></button>
+        </div>
+
+        <section class="section" id="section-tools"></section>
+        <section class="section" id="section-activity"></section>
+        <section class="section active" id="section-general">
+          <div class="stack">
+            <section class="card lead" id="protectionPanel">
+              <div class="card-head">
+                <span id="protectionBadge" aria-hidden="true"></span>
+                <div>
+                  <h2 class="card-title" data-i18n="generalProtectionTitle"></h2>
+                  <p class="card-hint" data-i18n="generalProtectionHint"></p>
+                </div>
+                <label class="switch">
+                  <input id="master" type="checkbox" aria-label="NoPeek" />
+                  <span class="track"><span class="thumb"></span></span>
+                </label>
+              </div>
+              <span class="field-label" data-i18n="generalLevelTitle"></span>
+              <div class="level-grid" id="levelGrid"></div>
+              <p class="card-hint" id="levelHelp"></p>
+              <div class="grid-2">
+                <div class="row">
+                  <div class="label">
+                    <strong data-i18n="generalReveal"></strong>
+                    <small data-i18n="generalRevealHint"></small>
+                  </div>
+                  <label class="switch"><input id="reveal" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                </div>
+                <div class="row">
+                  <div class="label">
+                    <strong data-i18n="generalShield"></strong>
+                    <small data-i18n="generalShieldHint"></small>
+                  </div>
+                  <label class="switch"><input id="shieldFirst" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                </div>
+              </div>
+            </section>
+
+            <aside id="shortcuts" class="card"><h2>Common tasks</h2><div id="taskLinks"></div></aside>
+            <section class="card quiet" id="localNote">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="generalProofTitle"></h2>
+                  <p class="card-hint" data-i18n="generalProofBody"></p>
+                </div>
+                <span id="proofMark"></span>
+              </div>
+            </section>
+
+            <details class="advanced" id="mediaControls" open>
+              <summary>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8.2" /><path d="M16.6 7H20" /><circle cx="14.4" cy="7" r="2.2" /><path d="M4 17h3.8" /><path d="M12.2 17H20" /><circle cx="10" cy="17" r="2.2" /></svg>
+                <span data-i18n="generalAdvancedTitle"></span>
+              </summary>
+              <div class="advanced-body">
+                <div class="grid-2">
+                  <section class="card tight">
+                    <div class="card-head">
+                      <div>
+                        <h3 class="card-title" data-i18n="generalHideAll"></h3>
+                        <p class="card-hint" data-i18n="generalHideAllHint"></p>
+                      </div>
+                      <label class="switch"><input id="hideAll" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                    </div>
+                  </section>
+                  <section class="card tight">
+                    <div class="card-head">
+                      <div>
+                        <h3 class="card-title" data-i18n="generalFiltersTitle"></h3>
+                        <p class="card-hint" data-i18n="generalFiltersHint"></p>
+                      </div>
+                    </div>
+                    <div class="row-stack">
+                      <div class="row">
+                        <div class="label"><strong data-i18n="generalImages"></strong><small data-i18n="generalImagesHint"></small></div>
+                        <label class="switch"><input id="fImages" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                      </div>
+                      <div class="row">
+                        <div class="label"><strong data-i18n="generalBackgrounds"></strong><small data-i18n="generalBackgroundsHint"></small></div>
+                        <label class="switch"><input id="fBackgrounds" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                      </div>
+                      <div class="row">
+                        <div class="label"><strong data-i18n="generalVideos"></strong><small data-i18n="generalVideosHint"></small></div>
+                        <label class="switch"><input id="fVideos" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                      </div>
+                      <div class="row">
+                        <div class="label"><strong data-i18n="generalSmall"></strong><small data-i18n="generalSmallHint"></small></div>
+                        <label class="switch"><input id="fSmall" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+                <section class="card tight">
+                  <div class="card-head">
+                    <div>
+                      <h3 class="card-title" data-i18n="generalShortcutsTitle"></h3>
+                      <p class="card-hint" data-i18n="generalShortcutsHint"></p>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="row">
+                      <div class="label"><strong data-i18n="generalShortcutToggle"></strong><small data-i18n="generalShortcutToggleHint"></small></div>
+                      <span class="pill">Alt + Shift + N</span>
+                    </div>
+                    <div class="row">
+                      <div class="label"><strong data-i18n="generalShortcutReveal"></strong><small data-i18n="generalShortcutRevealHint"></small></div>
+                      <span class="pill">Alt + Shift + R</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="section-cover">
+          <div class="stack">
+            <section class="card lead">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="coverTitle"></h2>
+                  <p class="card-hint" data-i18n="coverHint"></p>
+                </div>
+              </div>
+              <div class="cover-preview cover-preview-wide" id="coverSampleWide"></div>
+              <div class="cover-grid cover-grid-wide" id="coverGrid"></div>
+              <p class="card-hint" data-i18n="coverFallbackHint"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="coverCustomTitle"></h2>
+                  <p class="card-hint" data-i18n="coverCustomHint"></p>
+                </div>
+              </div>
+              <div class="dropzone" id="coverZone" role="button" tabindex="0">
+                <img id="coverPreview" alt="" hidden />
+                <span class="upload-mark" aria-hidden="true"></span>
+                <strong data-i18n="coverCustomPick"></strong>
+                <small id="coverCustomState"></small>
+                <input id="coverFile" type="file" accept="image/*" hidden />
+              </div>
+              <div class="field-row">
+                <button type="button" class="btn soft" id="coverUse">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+                  <span data-i18n="coverCustomUse"></span>
+                </button>
+                <button type="button" class="btn ghost" id="coverRemove">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                  <span data-i18n="coverCustomRemove"></span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="section-ai">
+          <div class="stack">
+            <section class="card quiet">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="aiProofTitle"></h2>
+                  <p class="card-hint" data-i18n="aiProofBody"></p>
+                </div>
+                <span id="aiProofMark"></span>
+              </div>
+            </section>
+
+            <div class="grid-2">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title" data-i18n="aiNsfwTitle"></h2>
+                    <p class="card-hint" data-i18n="aiNsfwHint"></p>
+                  </div>
+                  <label class="switch"><input id="nsfw" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                </div>
+                <span class="field-label" data-i18n="aiSensitivity"></span>
+                <div class="seg" data-seg="nsfwSensitivity">
+                  <button type="button" data-value="strict" data-i18n="aiStrict"></button>
+                  <button type="button" data-value="balanced" data-i18n="aiBalanced"></button>
+                  <button type="button" data-value="relaxed" data-i18n="aiRelaxed"></button>
+                </div>
+                <p class="card-hint" id="sensitivityHint"></p>
+                <span class="field-label" data-i18n="aiCategories"></span>
+                <div class="chips" id="catGrid">
+                  <button type="button" class="chip" data-cat="porn"><span data-i18n="aiCatPorn"></span></button>
+                  <button type="button" class="chip" data-cat="sexy"><span data-i18n="aiCatSexy"></span></button>
+                  <button type="button" class="chip" data-cat="hentai"><span data-i18n="aiCatHentai"></span></button>
+                  <button type="button" class="chip" data-cat="drawing"><span data-i18n="aiCatDrawing"></span></button>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title" data-i18n="aiSkinTitle"></h2>
+                    <p class="card-hint" data-i18n="aiSkinHint"></p>
+                  </div>
+                  <label class="switch"><input id="skin" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                </div>
+                <span class="field-label" data-i18n="aiSkinRatio"></span>
+                <div class="slider-row">
+                  <input id="skinRange" type="range" min="0.2" max="0.8" step="0.02" />
+                  <span class="slider-value" id="skinValue">42%</span>
+                </div>
+                <p class="card-hint" data-i18n="aiSkinRatioHint"></p>
+              </section>
+            </div>
+
+            <div class="grid-2">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title" data-i18n="aiPeopleTitle"></h2>
+                    <p class="card-hint" data-i18n="aiPeopleHint"></p>
+                  </div>
+                  <label class="switch"><input id="people" type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+                </div>
+                <span class="field-label" data-i18n="aiPeopleThreshold"></span>
+                <div class="slider-row">
+                  <input id="peopleRange" type="range" min="0.3" max="0.9" step="0.01" />
+                  <span class="slider-value" id="peopleValue">55%</span>
+                </div>
+                <p class="card-hint" data-i18n="aiPeopleRangeHint"></p>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title" data-i18n="aiEngineTitle"></h2>
+                    <p class="card-hint" data-i18n="aiEngineHint"></p>
+                  </div>
+                  <span class="status-inline" id="modelStatus"><span class="dot"></span><span></span></span>
+                </div>
+                <div class="row">
+                  <div class="label"><strong data-i18n="aiWarmTitle"></strong><small data-i18n="aiWarmHint"></small></div>
+                  <button type="button" class="btn soft" id="warmup" data-i18n="aiWarmButton"></button>
+                </div>
+              </section>
+            </div>
+
+            <section class="card lead">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="aiTestTitle"></h2>
+                  <p class="card-hint" data-i18n="aiTestHint"></p>
+                </div>
+              </div>
+              <div class="dropzone" id="dropZone">
+                <img id="testPreview" alt="" hidden />
+                <strong id="testPrompt" data-i18n="aiTestPrompt"></strong>
+                <small id="testHint" data-i18n="aiTestHint2"></small>
+                <button type="button" class="btn primary" id="testPick">
+                  <span data-i18n="aiTestPick"></span>
+                </button>
+                <input id="testFile" type="file" accept="image/*" hidden />
+              </div>
+              <div id="testResult" hidden>
+                <div class="meters" id="testGrid"></div>
+                <div class="verdict">
+                  <div class="verdict-row" id="testVerdict"><span data-i18n="aiTestClean"></span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="section-words">
+          <div class="wf-bar">
+            <label><input id="keywords" type="checkbox"><strong>Word matching</strong></label>
+            <span id="wfStatus" role="status"></span>
+          </div>
+          <div class="wf-layout">
+            <div class="wf-library">
+              <div class="wf-heading"><h2 data-wf-icon="book-open">My words</h2><small id="wfCount"></small></div>
+              <p id="wfHelp">Add a phrase or paste a list with one entry per line.</p>
+              <div class="wf-compose">
+                <textarea rows="1" id="customInput" aria-label="Words or phrases" aria-describedby="wfHelp" placeholder="Type a word or phrase"></textarea>
+                <button id="addWord">Add words</button>
+              </div>
+              <div id="customWords" aria-label="Saved words"></div>
+              <div class="wf-heading"><h2 data-wf-icon="list-filter">Built-in lists</h2><small id="wfActive"></small></div>
+              <p>Select topics to include in your filter.</p>
+              <div id="presetGrid"></div>
+            </div>
+            <aside class="wf-side">
+              <section class="wf-test">
+                <h2 data-wf-icon="text-search">Test a phrase</h2>
+                <p>Try a caption or file name against your selection. This won’t add it to your list.</p>
+                <textarea id="testerInput" rows="2" aria-label="Test a phrase" placeholder="Enter sample text…"></textarea>
+                <div id="testerOut" role="status"></div>
+              </section>
+              <section class="wf-sources">
+                <h2 data-wf-icon="layers">Where to check</h2>
+                <p>Choose which text can trigger a cover.</p>
+                <label><input id="srcAlt" type="checkbox"><span><strong data-i18n="wordsSourceAlt"></strong><small data-i18n="wordsSourceAltHint"></small></span></label>
+                <label><input id="srcUrl" type="checkbox"><span><strong data-i18n="wordsSourceUrl"></strong><small data-i18n="wordsSourceUrlHint"></small></span></label>
+                <label><input id="srcContext" type="checkbox"><span><strong data-i18n="wordsSourceContext"></strong><small data-i18n="wordsSourceContextHint"></small></span></label>
+                <p id="wfWarning" hidden>Select at least one source to check page text.</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="section-sites">
+          <section class="card lead">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="sitesTitle"></h2>
+                <p class="card-hint" data-i18n="sitesHint"></p>
+              </div>
+            </div>
+            <div class="site-line">
+              <span class="site-avatar" id="currentSiteAvatar">—</span>
+              <span class="site-copy">
+                <strong id="currentSiteHost"></strong>
+                <small id="currentSiteState"></small>
+              </span>
+              <button type="button" class="btn outline" id="currentToggle"></button>
+            </div>
+            <div class="site-editor"><label for="siteInput" class="field-label" data-i18n="sitesAddTitle"></label>
+            <div class="field-row">
+              <input class="field" id="siteInput" type="text" data-i18n-placeholder="sitesAddPlaceholder" />
+              <button type="button" class="btn soft" id="addSite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2v13.6M5.2 12h13.6" /></svg>
+                <span data-i18n="commonAdd"></span>
+              </button>
+            </div>
+            <div class="error-text" id="siteError"></div>
+            </div><div class="site-history"><h2 class="card-title" data-i18n="sitesPausedTitle"></h2>
+            <div class="row-stack" id="pausedList"></div></div>
+          </section>
+        </section>
+
+        <section class="section" id="section-safe">
+          <div class="pin-panel">
+            <header id="safeHero" role="status">
+              <span id="safeMark" aria-hidden="true"></span>
+              <div><h2 id="safeStateTitle"></h2><p id="safeStateText"></p></div>
+            </header>
+            <div id="safeSetup" class="pin-form" hidden>
+              <h3 data-i18n="safeSetupTitle"></h3>
+              <p data-i18n="safeSetupHint"></p>
+              <label for="pinNew"><span data-i18n="safePinNew"></span>
+                  <input id="pinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" aria-describedby="pinError" />
+                </label><label for="pinConfirm"><span data-i18n="safePinConfirm"></span>
+                  <input id="pinConfirm" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" aria-describedby="pinError" />
+                </label>
+              <div role="alert" id="pinError"></div>
+              <button type="button" class="btn primary" id="enableSafe" data-i18n="safeEnable"></button>
+            </div>
+            <div id="safeLocked" class="pin-form" hidden>
+              <h3 data-i18n="safeManageTitle"></h3>
+              <p data-i18n="safeLockedHint"></p>
+              <label for="unlockPin"><span data-i18n="safePin"></span>
+                  <input id="unlockPin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" aria-describedby="unlockError" />
+                </label>
+              <div role="alert" id="unlockError"></div>
+              <button type="button" class="btn primary" id="unlockBtn" data-i18n="safeUnlock"></button>
+            </div>
+            <div id="safeManage" class="pin-form" hidden>
+              <section class="pin-section safe-reveal" aria-labelledby="safeRevealTitle">
+                <h3 id="safeRevealTitle" data-i18n="safeRevealTitle"></h3>
+                <p data-i18n="safeRevealHint"></p>
+                <button type="button" class="btn soft" id="allowReveal" data-i18n="safeRevealAllow"></button>
+              </section>
+              <section class="pin-section" aria-labelledby="safeDisableTitle">
+                <h3 id="safeDisableTitle" data-i18n="safeDisableTitle"></h3>
+                <p data-i18n="safeDisableHint"></p>
+                <label for="disablePin"><span data-i18n="safePin"></span>
+                    <input id="disablePin" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" aria-describedby="disableError" />
+                  </label>
+                <div role="alert" id="disableError"></div>
+                <button type="button" class="btn danger" id="disableSafe" data-i18n="safeDisable"></button>
+              </section>
+            </div>
+            <aside class="pin-rules">
+              <h3 data-i18n="safeRulesTitle"></h3>
+              <ul><li data-i18n="safeRuleReveal"></li><li data-i18n="safeRuleStrict"></li><li data-i18n="safeRuleSites"></li></ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="section-privacy"><div class="block">
+              <div class="block-head">
+                <h2 class="card-title" data-i18n="aboutPrivacyTitle"></h2>
+                <p class="card-hint" data-i18n="aboutPrivacyHint"></p>
+              </div>
+              <div class="proof-grid">
+                <article class="proof-card">
+                  <span class="proof-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.2 5.9v5.3c0 4.3-3 7.6-7.2 9.1-4.2-1.5-7.2-4.8-7.2-9.1V5.9L12 3.2Z" /><path d="m8.6 12.1 2.3 2.3 4.6-4.6" /></svg>
+                  </span>
+                  <div class="proof-copy">
+                    <strong data-i18n="aboutLocalTitle"></strong>
+                    <p data-i18n="aboutLocalBody"></p>
+                  </div>
+                </article>
+                <article class="proof-card">
+                  <span class="proof-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.6V4.2" /><path d="m7.4 8.8 4.6-4.6 4.6 4.6" /><path d="M4.6 15.2v3.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-3.2" /><path d="M3.4 20.6 20.6 3.4" /></svg>
+                  </span>
+                  <div class="proof-copy">
+                    <strong data-i18n="aboutUploadTitle"></strong>
+                    <p data-i18n="aboutUploadBody"></p>
+                  </div>
+                </article>
+                <article class="proof-card">
+                  <span class="proof-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></svg>
+                  </span>
+                  <div class="proof-copy">
+                    <strong data-i18n="aboutStorageTitle"></strong>
+                    <p data-i18n="aboutStorageBody"></p>
+                  </div>
+                </article>
+                <article class="proof-card">
+                  <span class="proof-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.6" /><path d="m10.2 9.4 4.8 2.6-4.8 2.6V9.4Z" /></svg>
+                  </span>
+                  <div class="proof-copy">
+                    <strong data-i18n="aboutPlaybackTitle"></strong>
+                    <p data-i18n="aboutPlaybackBody"></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <article class="card"><h2 class="card-title">Your controls</h2><p class="card-hint">Pause individual websites in Sites. Backups include site preferences and custom words. Keep your exported files private.</p><button class="btn soft" id="privacySites">Manage websites</button></article></section>
+        <section class="section" id="section-about">
+          <div class="stack">
+            <section class="about-plate">
+              <div class="about-id">
+                <span class="about-mark" id="aboutMark"></span>
+                <div class="about-id-copy">
+                  <span class="eyebrow" data-i18n="aboutEyebrow"></span>
+                  <h2>NoPeek</h2>
+                  <p data-i18n="aboutHeroText"></p>
+                </div>
+                <button type="button" class="btn ghost" id="openSidePanel" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.7" /><path d="M14.8 4.4v15.2" /></svg>
+                  <span data-i18n="aboutOpenPanel"></span>
+                </button>
+              </div>
+              <ul class="about-tags">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="7.2" width="9.6" height="9.6" rx="2.4" /><path d="M10 3.6v2.2M14 3.6v2.2M10 18.2v2.2M14 18.2v2.2M3.6 10h2.2M3.6 14h2.2M18.2 10h2.2M18.2 14h2.2" /></svg>
+                  <span data-i18n="aboutTagOffline"></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="10" width="14.8" height="10.2" rx="2.8" /><path d="M8.4 10V7.4a3.6 3.6 0 0 1 7.2 0V10" /><circle cx="12" cy="15.1" r="1.1" /></svg>
+                  <span data-i18n="aboutTagAccounts"></span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="12" r="3.7" /><path d="M12.1 12h8" /><path d="M17.2 12v2.6" /><path d="M19.7 12v1.9" /></svg>
+                  <span data-i18n="aboutNoApi"></span>
+                </li>
+              </ul>
+              <dl class="about-facts">
+                <div>
+                  <dt data-i18n="aboutVersion"></dt>
+                  <dd id="version"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="aboutStorageUsed"></dt>
+                  <dd id="storageUsed">—</dd>
+                </div>
+                <div class="wide">
+                  <dt data-i18n="aboutEngine"></dt>
+                  <dd>MobileNetV2 · Mid · COCO-SSD</dd>
+                </div>
+              </dl>
+            </section>
+
+            <div class="studio-grid">
+              <article class="studio">
+                <span class="studio-label" data-i18n="aboutBuiltBy"></span>
+                <h2>Outseen Digital</h2>
+                <p>We build browser extensions to protect your privacy and help you stay focused.</p>
+                <a id="moreExtensions" href="https://ex.outseendigital.com" target="_blank" rel="noopener noreferrer">Explore our extensions</a>
+              </article>
+              <article class="support-us">
+                <span class="studio-label">Community support</span>
+                <h2>Support NoPeek</h2>
+                <p>Your support keeps NoPeek free and helps us improve on-device image filtering.</p>
+                <a id="donateButton" href="https://ex.outseendigital.com/donate" target="_blank" rel="noopener noreferrer">Make a donation</a>
+              </article>
+            </div>
+            <div class="block">
+              <div class="block-head">
+                <h2 class="card-title" data-i18n="aboutCreditsTitle"></h2>
+                <p class="card-hint" data-i18n="aboutCreditsHint"></p>
+              </div>
+              <div class="credit-grid">
+                <article class="credit">
+                  <span class="credit-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8" /><path d="M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8" /><path d="M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16" /><path d="M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16" /><path d="M4 12h16" /></svg>
+                  </span>
+                  <strong data-i18n="aboutCreditNsfw"></strong>
+                  <p data-i18n="aboutCreditNsfwBody"></p>
+                  <span class="credit-tag">MIT</span>
+                </article>
+                <article class="credit">
+                  <span class="credit-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1" /><path d="M3.6 19c.4-3.1 2.5-5.1 5.4-5.1s5 2 5.4 5.1" /><path d="M15.9 5.3a2.7 2.7 0 0 1 0 5.4" /><path d="M17.4 14c1.7.6 2.7 2.3 3 4.2" /></svg>
+                  </span>
+                  <strong data-i18n="aboutCreditPeople"></strong>
+                  <p data-i18n="aboutCreditPeopleBody"></p>
+                  <span class="credit-tag">Apache-2.0</span>
+                </article>
+                <article class="credit">
+                  <span class="credit-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.2" y="7.2" width="9.6" height="9.6" rx="2.4" /><path d="M10 3.6v2.2M14 3.6v2.2M10 18.2v2.2M14 18.2v2.2M3.6 10h2.2M3.6 14h2.2M18.2 10h2.2M18.2 14h2.2" /></svg>
+                  </span>
+                  <strong data-i18n="aboutCreditRuntime"></strong>
+                  <p data-i18n="aboutCreditRuntimeBody"></p>
+                  <span class="credit-tag">Apache-2.0</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="design-credits">Interface icons by Lucide · Plus Jakarta Sans and JetBrains Mono under the SIL Open Font License</div>
+            <section class="card quiet reset-card">
+              <span class="reset-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8" /><path d="M20.5 4.2v5.4h-5.4" /></svg>
+              </span>
+              <div class="reset-copy">
+                <h2 class="card-title" data-i18n="aboutResetTitle"></h2>
+                <p class="card-hint" data-i18n="aboutResetHint"></p>
+              </div>
+              <button type="button" class="btn danger" id="resetSettings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8" /><path d="M20.5 4.2v5.4h-5.4" /></svg>
+                <span data-i18n="aboutResetButton"></span>
+              </button>
+            </section>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+
+    <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-card">
+        <div class="welcome-content">
+          <div class="welcome-top">
+            <span id="welcomeMark"></span>
+            <div class="brand-copy">
+              <span class="brand-name">NoPeek</span>
+              <span class="brand-sub" data-i18n="popBrandSub"></span>
+            </div>
+          </div>
+          <h2 id="welcomeTitle" data-i18n="welcomeTitle"></h2>
+          <p class="lede" data-i18n="welcomeBody"></p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-icon" aria-hidden="true" data-step-icon="shield-check"></span>
+              <div><strong data-i18n="welcomeStep1"></strong><p data-i18n="welcomeStep1Body"></p></div>
+            </div>
+            <div class="step">
+              <span class="step-icon" aria-hidden="true" data-step-icon="sliders-horizontal"></span>
+              <div><strong data-i18n="welcomeStep2"></strong><p data-i18n="welcomeStep2Body"></p></div>
+            </div>
+            <div class="step">
+              <span class="step-icon" aria-hidden="true" data-step-icon="lock-keyhole"></span>
+              <div><strong data-i18n="welcomeStep3"></strong><p data-i18n="welcomeStep3Body"></p></div>
+            </div>
+          </div>
+          <div class="welcome-actions">
+            <button type="button" class="btn ghost" id="welcomeSkip" data-i18n="welcomeSkip"></button>
+            <button type="button" class="btn primary" id="welcomeStart" data-i18n="welcomeStart"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="decision" aria-labelledby="decisionTitle">
+      <h2 id="decisionTitle"></h2><p id="decisionNote"></p>
+      <form method="dialog"><button class="btn soft" value="cancel" autofocus>Cancel</button><button class="btn danger" id="decisionYes" value="yes"></button></form>
+    </dialog>
+    <script src="../lib/core.js"></script>
+    <script src="icons.js"></script>
+    <script src="ui.js"></script>
+    <script src="tools.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
