@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoPeek — Hide unwanted images in your browser</title>
+<meta name="description" content="Filter sensitive pictures and spoilers with NoPeek. Choose word lists, local AI checks and custom covers for desktop and compatible mobile browsers.">
+<link rel="icon" href="images/brand.webp">
+<link rel="stylesheet" href="site.css">
+<header><a class="brand" href="./"><img width="36" height="36" src="images/brand.webp" alt="">NoPeek</a>
+<nav><a href="#features">Features</a><a href="#browsers">Browsers</a><a href="https://github.com/LexOutseen/nopeek/blob/main/PRIVACY.md">Privacy</a></nav>
+<a class="btn" href="https://github.com/LexOutseen/nopeek">GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div><small>OPEN SOURCE &nbsp; / &nbsp; ON-DEVICE AI</small>
+<h1>Browse on<br>your <em>terms.</em></h1>
+<p>Hide unwanted images before they spoil the story. Choose what to filter, how to cover it and when to take a peek.</p>
+<a class="btn" href="#browsers">Get NoPeek ↓</a> <a class="link" href="#demo">Try a cover</a>
+</div>
+<figure id="demo">
+<div class="art"><img id="scene" src="images/welcome-studio.webp" alt="NoPeek mascot beside a green monitor in a sunny studio"></div>
+<figcaption aria-label="Preview a cover" role="group">
+<button aria-pressed="true">Original</button><button aria-pressed="false">Blur</button><button aria-pressed="false">Pixelate</button><button aria-pressed="false">NoPeek</button>
+</figcaption></figure>
+</section>
+<section id="features"><small>YOUR FILTERS</small><h2>Decide what gets through.</h2>
+<div class="grid">
+<article><h3>Keep spoilers out</h3><p>Add a team or character name. NoPeek checks captions, labels and filenames for matches.</p><img loading="lazy" src="images/words.png" alt="Word filters and phrase tester"></article>
+<article><h3>Check images locally</h3><p>Pick sensitive categories and fine-tune detection. Images stay out of cloud classifiers. AI can make mistakes.</p><img loading="lazy" src="images/ai.png" alt="Image detection settings"></article>
+</div></section>
+<section id="browsers"><small>DESKTOP + MOBILE</small><h2>Make it yours.</h2>
+<p>Download the source ZIP, build it on a computer and choose your browser for setup instructions.</p>
+<a class="btn" href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip">Download source ZIP ↓</a> <a class="link" href="https://github.com/LexOutseen/nopeek#install">Build guide ↗</a>
+<div class="browsers">
+    <a href="https://github.com/LexOutseen/nopeek#chromium-desktop"><img src="buttons/slim/chrome.png" alt="Chrome setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#edge"><img src="buttons/slim/edge.png" alt="Edge desktop and mobile setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#chromium-desktop"><img src="buttons/slim/brave.png" alt="Brave setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#chromium-desktop"><img src="buttons/slim/opera.png" alt="Opera setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#chromium-desktop"><img src="buttons/slim/vivaldi.png" alt="Vivaldi setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#chromium-mobile"><img src="buttons/slim/chromium.png" alt="Chromium desktop and mobile setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#firefox"><img src="buttons/slim/firefox.png" alt="Firefox desktop and Android setup"></a>
+    <a href="https://github.com/LexOutseen/nopeek#safari"><img src="buttons/slim/safari.png" alt="Safari macOS and iOS setup"></a>
+</div>
+<p class="note">Edge and other Chromium browsers on Android need compatible extension APIs. Firefox for Android requires developer setup or a signed add-on. Safari requires Xcode on Mac and a signed app for iOS. <a href="https://github.com/LexOutseen/nopeek/wiki/Mobile">Mobile guide ↗</a></p></section>
+</main>
+<footer>© Outseen Digital <a href="https://github.com/LexOutseen/nopeek#contribute">Contribute ↗</a><a href="https://buymeacoffee.com/outseendigital">Buy me a coffee ↗</a></footer>
+<script>
+const art=document.querySelector('.art'),scene=document.querySelector('#scene'),buttons=document.querySelectorAll('button')
+const canvas=document.createElement('canvas')
+canvas.width=22
+canvas.height=27
+canvas.hidden=true
+art.append(canvas)
+buttons.forEach((button,i)=>button.onclick=async()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ art.dataset.mode=i
+ canvas.hidden=i!==2
+ if(i===2){
+  await scene.decode()
+  const ratio=canvas.width/canvas.height
+  const w=Math.min(scene.naturalWidth,scene.naturalHeight*ratio),h=w/ratio
+  canvas.getContext('2d').drawImage(scene,(scene.naturalWidth-w)/2,(scene.naturalHeight-h)/2,w,h,0,0,22,27)
+ }
+})
+</script></html>

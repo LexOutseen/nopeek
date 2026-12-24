@@ -1,27 +1,27 @@
 <div align="center">
   <a href="#install"><img src="docs/images/banner.jpg" width="100%" alt="NoPeek — Browse on your terms. Hide unwanted images."></a>
-  <h1>NoPeek</h1>
+  <h1>Browse on your terms</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img src="docs/buttons/download.svg" alt="Download the current source ZIP"></a>
-    <a href="#install"><img src="docs/buttons/install.svg" alt="Install guide"></a>
-    <a href="#contribute"><img src="docs/buttons/contribute.svg" alt="Contribute"></a>
+    <a href="https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip"><img width="152" height="30" src="docs/buttons/slim/download.png" alt="Download the current source ZIP"></a>
+    <a href="#install"><img width="152" height="30" src="docs/buttons/slim/install.png" alt="Install guide"></a>
+    <a href="#contribute"><img width="152" height="30" src="docs/buttons/slim/contribute.png" alt="Contribute"></a>
   </p>
   <p>
-    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/chrome.svg" alt="Chrome setup"></a>
-    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/edge.svg" alt="Edge setup"></a>
-    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/brave.svg" alt="Brave setup"></a>
-    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/opera.svg" alt="Opera setup"></a>
+    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/chrome.png" alt="Chrome setup"></a>
+    <a href="#edge"><img width="152" height="30" src="docs/buttons/slim/edge.png" alt="Edge desktop and mobile setup"></a>
+    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/brave.png" alt="Brave setup"></a>
+    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/opera.png" alt="Opera setup"></a>
     <br>
-    <a href="#chromium-desktop"><img width="22%" src="docs/buttons/vivaldi.svg" alt="Vivaldi setup"></a>
-    <a href="#chromium-mobile"><img width="22%" src="docs/buttons/chromium.svg" alt="Chromium desktop and mobile setup"></a>
-    <a href="#firefox"><img width="22%" src="docs/buttons/firefox.svg" alt="Firefox desktop and Android setup"></a>
-    <a href="#safari"><img width="22%" src="docs/buttons/safari.svg" alt="Safari macOS and iOS setup"></a>
+    <a href="#chromium-desktop"><img width="152" height="30" src="docs/buttons/slim/vivaldi.png" alt="Vivaldi setup"></a>
+    <a href="#chromium-mobile"><img width="152" height="30" src="docs/buttons/slim/chromium.png" alt="Chromium desktop and mobile setup"></a>
+    <a href="#firefox"><img width="152" height="30" src="docs/buttons/slim/firefox.png" alt="Firefox desktop and Android setup"></a>
+    <a href="#safari"><img width="152" height="30" src="docs/buttons/slim/safari.png" alt="Safari macOS and iOS setup"></a>
   </p>
-  <p><a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/commits/main/">Latest changes</a></p>
+  <p><a href="https://lexoutseen.github.io/nopeek/">Website</a> · <a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/commits/main/">Latest changes</a></p>
 </div>
 
-> **Download from the main branch.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
+> **Source download** · [Build NoPeek](#install) before loading it. Choose a browser above for setup instructions.
 
 ## Tour
 
@@ -87,6 +87,11 @@ Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers can use the same
 
 Open your browser's extensions manager, turn on **Developer mode**, choose **Load unpacked** and select **extension/**. Pin NoPeek and refresh the page you want to filter.
 
+### Edge
+
+**Desktop** · Follow [Chromium desktop](#chromium-desktop) using **edge://extensions**.<br>
+**Mobile** · Check [Chromium mobile](#chromium-mobile) for Android build requirements. Installation depends on the Edge version and available extension APIs. Edge on a physical phone remains unverified.
+
 ### Chromium mobile
 
 Use **dist/chromium-mobile/** on Android browsers that accept unpacked Manifest V3 extensions and support service workers and offscreen documents. This build removes desktop-specific permissions, shortcuts and the side panel. See the [Android setup guide](docs/wiki/Mobile.md) for Yandex Browser and other compatible browsers.
@@ -115,7 +120,7 @@ Found a missed image, a layout issue or a browser compatibility gap? [Check exis
 
 ### Make a change
 
-1. Clone [this repository](https://github.com/LexOutseen/nopeek) and create a working branch from **main**. Collaborators with write access can push commits directly to that branch and open a pull request into **main**. If you do not have write access, [open an issue](https://github.com/LexOutseen/nopeek/issues/new) with your proposed change or a link to a patch for review.
+1. Start a working branch from **main**. Collaborators with write access can push commits directly to that branch and open a pull request into **main**. If you do not have write access, [open an issue](https://github.com/LexOutseen/nopeek/issues/new) with your proposed change or a link to a patch for review.
 2. Follow the [build steps](#install). Edit **extension/** for controls and page filtering, **src/** for AI processing, or **scripts/** for tests and build tools. Rebuild after changing analysis code.
 3. Run the checks below from the repository root. Browser tests use temporary profiles and local fixtures. You can set **NP_BROWSER** to a compatible executable instead of installing Playwright Chromium.
 
@@ -137,7 +142,7 @@ Original code is licensed under [GPL-3.0-only](LICENSE). Artwork, branding, mode
 
 <div align="center">
   <img src="extension/assets/brand.webp" width="62" alt="NoPeek mascot">
-  <p><strong>NoPeek by Outseen Digital</strong></p>
-  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img src="docs/buttons/bug.svg" alt="Report a bug"></a>
-  <a href="https://buymeacoffee.com/outseendigital"><img src="docs/buttons/coffee.svg" alt="Support development"></a>
+  <p><strong>NoPeek by Outseen Digital</strong><br>Maintained by <a href="https://github.com/LexOutseen">@LexOutseen</a></p>
+  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img width="152" height="30" src="docs/buttons/slim/bug.png" alt="Report a bug"></a>
+  <a href="https://buymeacoffee.com/outseendigital"><img width="152" height="30" src="docs/buttons/slim/coffee.png" alt="Support development"></a>
 </div>
