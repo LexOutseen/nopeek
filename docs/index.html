@@ -10,16 +10,110 @@
 <title>NoPeek — Hide unwanted images in your browser</title>
 <meta name="description" content="Filter sensitive pictures and spoilers with NoPeek. Choose word lists, local AI checks and custom covers for desktop and compatible mobile browsers.">
 <link rel="icon" href="images/brand.webp">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-download" viewBox="0 0 24 24">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol>
+<symbol id="i-info" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</symbol>
+<symbol id="i-git-branch" viewBox="0 0 24 24">
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</symbol>
+<symbol id="i-layers" viewBox="0 0 24 24">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</symbol>
+<symbol id="i-monitor-smartphone" viewBox="0 0 24 24">
+  <path d="M10 14v4" />
+  <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />
+  <path d="M7 18h4" />
+  <rect x="15" y="9" width="7" height="12" rx="2" />
+</symbol>
+<symbol id="i-git-pull-request" viewBox="0 0 24 24">
+  <circle cx="18" cy="18" r="3" />
+  <circle cx="6" cy="6" r="3" />
+  <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+  <line x1="6" x2="6" y1="9" y2="21" />
+</symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24">
+  <path d="M10 2v2" />
+  <path d="M14 2v2" />
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+  <path d="M6 2v2" />
+</symbol>
+<symbol id="i-list-filter" viewBox="0 0 24 24">
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</symbol>
+<symbol id="i-scan-eye" viewBox="0 0 24 24">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24">
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</symbol>
+<symbol id="i-lock-keyhole" viewBox="0 0 24 24">
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</symbol>
+<symbol id="i-plus" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</symbol>
+<symbol id="i-palette" viewBox="0 0 24 24">
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</symbol>
+<symbol id="i-circle-question-mark" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</symbol>
+<symbol id="i-settings-2" viewBox="0 0 24 24">
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol></defs></svg>
 <header><a class="brand" href="./"><img width="36" height="36" src="images/brand.webp" alt="">NoPeek</a>
-<nav><a href="#features">Features</a><a href="#browsers">Browsers</a><a href="https://github.com/LexOutseen/nopeek/blob/main/PRIVACY.md">Privacy</a></nav>
-<a class="btn" href="https://github.com/LexOutseen/nopeek">GitHub</a></header>
+<nav><a href="#features">Features</a><a href="#browsers">Browsers</a><a href="https://github.com/LexOutseen/nopeek/blob/main/PRIVACY.md"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"/></svg>Privacy</a></nav>
+<a class="btn" href="https://github.com/LexOutseen/nopeek"><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>GitHub</a></header>
 <main>
 <section class="hero">
-<div><small>OPEN SOURCE &nbsp; / &nbsp; ON-DEVICE AI</small>
+<div><small><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>On-device AI · Open source</small>
 <h1>Browse on<br>your <em>terms.</em></h1>
 <p>Hide unwanted images before they spoil the story. Choose what to filter, how to cover it and when to take a peek.</p>
-<a class="btn" href="#browsers">Get NoPeek</a> <a class="link" href="#demo">Try a cover</a>
+<a class="btn" href="#browsers"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Get NoPeek</a> <a class="link" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Try a cover</a>
 </div>
 <figure id="demo">
 <div class="art"><img id="scene" src="images/welcome-studio.webp" alt="NoPeek mascot beside a green monitor in a sunny studio"></div>
@@ -27,38 +121,34 @@
 <button aria-pressed="true">Original</button><button aria-pressed="false">Blur</button><button aria-pressed="false">Pixelate</button><button aria-pressed="false">NoPeek</button>
 </figcaption></figure>
 </section>
-<section id="features"><small>YOUR FILTERS</small><h2>Decide what gets through.</h2>
+<section id="features"><small><svg class="icon" aria-hidden="true"><use href="#i-settings-2"/></svg>YOUR FILTERS</small><h2>Decide what gets through.</h2>
 <div class="grid">
-<article><h3>Keep spoilers out</h3><p>Add a team or character name. NoPeek checks captions, labels and filenames for matches.</p><img loading="lazy" src="images/words.png" alt="Word filters and phrase tester"></article>
-<article><h3>Check images locally</h3><p>Pick sensitive categories and fine-tune detection. Images stay out of cloud classifiers. AI can make mistakes.</p><img loading="lazy" src="images/ai.png" alt="Image detection settings"></article>
+<article><h3><svg class="icon" aria-hidden="true"><use href="#i-list-filter"/></svg>Keep spoilers out</h3><p>Add a team or character name. NoPeek checks captions, labels and filenames for matches.</p><img loading="lazy" src="images/words.png" alt="Word filters and phrase tester"></article>
+<article><h3><svg class="icon" aria-hidden="true"><use href="#i-scan-eye"/></svg>Check images locally</h3><p>Pick sensitive categories and fine-tune detection. Images stay out of cloud classifiers. AI can make mistakes.</p><img loading="lazy" src="images/ai.png" alt="Image detection settings"></article>
 </div></section>
 <section class="live">
-<div><small>QUICK CONTROLS</small><h2>One site at a time.</h2><p>Pause filtering on a trusted site, reveal a page or change protection levels without leaving your tab.</p><a class="btn" href="#browsers">Choose your browser</a></div>
-<img src="images/popup-active.png" loading="lazy" alt="NoPeek active on its website with seven images scanned and two AI checks">
+<div><small><svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>QUICK CONTROLS</small><h2>One site at a time.</h2><p>Pause filtering on a trusted site, reveal a page or change protection levels without leaving your tab.</p><a class="btn" href="#browsers"><svg class="icon" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg>Choose your browser</a></div>
+<img width="768" height="1200" src="images/popup-active.png" loading="lazy" alt="NoPeek active on its website with seven images scanned and two AI checks">
 </section>
-<section class="covers"><small>IMAGE COVERS</small><h2>Choose what fills the gap.</h2>
+<section class="covers"><small><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>IMAGE COVERS</small><h2>Choose what fills the gap.</h2>
 <div><span>Midnight</span><span>Aurora</span><span>Ripples</span><span>Stripes</span></div>
 <p>Keep a hint of the scene with blur or pixelation, pick a pattern, or upload your own artwork.</p></section>
-<section id="browsers"><small>DESKTOP + MOBILE</small><h2>Make it yours.</h2>
-<p>Choose your browser to download NoPeek 1.0.2. Extract the ZIP and follow the install guide.</p>
-<a class="btn" href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium.zip">Chromium desktop ZIP</a> <a class="link" href="https://github.com/LexOutseen/nopeek#install">Install guide</a>
-<div class="browsers">
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chrome.zip"><img src="buttons/plain/chrome.png" alt="Download chrome ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-edge.zip"><img src="buttons/plain/edge.png" alt="Download edge ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-brave.zip"><img src="buttons/plain/brave.png" alt="Download brave ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-opera.zip"><img src="buttons/plain/opera.png" alt="Download opera ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-vivaldi.zip"><img src="buttons/plain/vivaldi.png" alt="Download vivaldi ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium.zip"><img src="buttons/plain/chromium.png" alt="Download chromium ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-firefox.zip"><img src="buttons/plain/firefox.png" alt="Download firefox ZIP"></a>
-    <a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-safari.zip"><img src="buttons/plain/safari.png" alt="Download safari ZIP"></a>
-</div>
-<p class="note"><a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium-mobile.zip">Download Chromium mobile ZIP</a> for compatible Android browsers. Edge and other Chromium browsers on Android need compatible extension APIs. Firefox desktop is a temporary add-on. Firefox for Android requires developer setup or a signed add-on. The Safari ZIP contains WebExtension resources and requires Xcode on Mac and a signed app for iOS. <a href="https://github.com/LexOutseen/nopeek/wiki/Mobile">Mobile guide</a></p></section>
-<section class="faq"><small>COMMON QUESTIONS</small><h2>Before you install</h2>
-<details open><summary>Do my pictures leave the browser?</summary><p>AI checks run on your device. NoPeek may request an image again from its original host. It does not upload pictures to a cloud classifier.</p></details>
-<details><summary>What comes in the ZIP?</summary><p>Each package includes local sensitive-image checks, word filters and covers. The optional people detector is excluded. Desktop Chromium browsers share one build. Safari needs Xcode and Firefox uses temporary installation.</p></details>
-<details><summary>Can I see a covered image?</summary><p>Enable peeking and choose click or hold in your settings. You can also reveal a whole page from the popup.</p></details>
+<section id="browsers"><small><svg class="icon" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg>DESKTOP + MOBILE</small><h2>Make it yours.</h2>
+<p>Choose the ZIP for your browser. Extract it, then follow the <a class="guide" href="https://github.com/LexOutseen/nopeek#install">install guide</a>.</p><div class="browsers"><a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chrome.zip" aria-label="Download Chrome ZIP"><img src="images/chrome.png" alt="" width="32" height="32"><span>Chrome<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-edge.zip" aria-label="Download Edge ZIP"><img src="images/edge.png" alt="" width="32" height="32"><span>Edge<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-brave.zip" aria-label="Download Brave ZIP"><img src="images/brave.png" alt="" width="32" height="32"><span>Brave<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-opera.zip" aria-label="Download Opera ZIP"><img src="images/opera.png" alt="" width="32" height="32"><span>Opera<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-vivaldi.zip" aria-label="Download Vivaldi ZIP"><img src="images/vivaldi.png" alt="" width="32" height="32"><span>Vivaldi<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium.zip" aria-label="Download Chromium ZIP"><img src="images/chromium.png" alt="" width="32" height="32"><span>Chromium<sub>Desktop ZIP</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-firefox.zip" aria-label="Download Firefox ZIP"><img src="images/firefox.png" alt="" width="32" height="32"><span>Firefox<sub>Temporary add-on</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-safari.zip" aria-label="Download Safari ZIP"><img src="images/safari.png" alt="" width="32" height="32"><span>Safari<sub>Xcode resources</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a href="https://github.com/LexOutseen/nopeek/releases/download/v1.0.2/NoPeek-chromium-mobile.zip" aria-label="Download Chromium mobile ZIP"><img src="images/chromium.png" alt="" width="32" height="32"><span>Chromium mobile<sub>Compatible Android browsers</sub></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></div><p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Firefox loads temporarily on desktop. Safari requires Xcode on Mac. Mobile support depends on your browser and device. <a href="https://github.com/LexOutseen/nopeek/wiki/Mobile">Mobile guide</a></span></p></section>
+<section class="faq"><small><svg class="icon" aria-hidden="true"><use href="#i-circle-question-mark"/></svg>COMMON QUESTIONS</small><h2>Before you install</h2>
+<details open><summary><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Do my pictures leave the browser?</summary><p>AI checks run on your device. NoPeek may request an image again from its original host. It does not upload pictures to a cloud classifier.</p></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>What comes in the ZIP?</summary><p>Each package includes local sensitive-image checks, word filters and covers. The optional people detector is excluded. Desktop Chromium browsers share one build. Safari needs Xcode and Firefox uses temporary installation.</p></details>
+<details><summary><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Can I see a covered image?</summary><p>Enable peeking and choose click or hold in your settings. You can also reveal a whole page from the popup.</p></details>
 </section></main>
-<footer>© Outseen Digital <a href="https://github.com/LexOutseen/nopeek#contribute">Contribute</a><a href="https://buymeacoffee.com/outseendigital">Buy me a coffee</a></footer>
+<footer>© Outseen Digital <a href="https://github.com/LexOutseen/nopeek#contribute"><svg class="icon" aria-hidden="true"><use href="#i-git-pull-request"/></svg>Contribute</a><a href="https://buymeacoffee.com/outseendigital"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg>Buy me a coffee</a></footer>
 <script>
 const art=document.querySelector('.art'),scene=document.querySelector('#scene'),buttons=document.querySelectorAll('button')
 const canvas=document.createElement('canvas')
@@ -72,9 +162,11 @@ buttons.forEach((button,i)=>button.onclick=async()=>{
  canvas.hidden=i!==2
  if(i===2){
   await scene.decode()
+  canvas.height=Math.round(canvas.width*art.clientHeight/art.clientWidth)
   const ratio=canvas.width/canvas.height
   const w=Math.min(scene.naturalWidth,scene.naturalHeight*ratio),h=w/ratio
-  canvas.getContext('2d').drawImage(scene,(scene.naturalWidth-w)/2,(scene.naturalHeight-h)/2,w,h,0,0,22,27)
+  canvas.getContext('2d').drawImage(scene,(scene.naturalWidth-w)/2,(scene.naturalHeight-h)/2,w,h,0,0,canvas.width,canvas.height)
  }
 })
-</script></html>
+document.querySelector('.hero .link').addEventListener('click',()=>buttons[buttons[0].getAttribute('aria-pressed')==='true'?1:0].click())
+</script></body></html>
