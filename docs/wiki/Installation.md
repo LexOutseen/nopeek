@@ -2,7 +2,7 @@
 
 [Home](Home.md) · [Mobile](Mobile.md) · [Troubleshooting](Troubleshooting.md)
 
-[Download the current source](https://github.com/fariyaraza621/nopeek/archive/refs/heads/main.zip) and extract it. From the directory containing package.json, use Node.js 22.13.0 and npm 10.
+[Download the current source](https://github.com/LexOutseen/nopeek/archive/refs/heads/main.zip) and extract it. From the directory containing package.json, use Node.js 22.13.0 and npm 10.
 
 ~~~sh
 npm ci

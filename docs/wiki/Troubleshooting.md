@@ -12,4 +12,4 @@
 | Firefox add-on disappeared | Temporary add-ons expire at restart. Load the temporary build again. |
 | Mobile ZIP will not install | Follow the [mobile platform instructions](Mobile.md). |
 
-[Report a bug](https://github.com/fariyaraza621/nopeek/issues/new) with browser version, device type, settings and reproduction steps. Keep personal URLs, PINs and backups private.
+[Report a bug](https://github.com/LexOutseen/nopeek/issues/new) with browser version, device type, settings and reproduction steps. Keep personal URLs, PINs and backups private.

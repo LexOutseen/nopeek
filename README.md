@@ -3,7 +3,7 @@
   <h1>NoPeek · 1.0 Beta 2</h1>
   <p>Hide spoilers, filter sensitive images or cover every picture while you read.<br>Image checks run on your device.</p>
   <p>
-    <a href="https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.2.zip"><img src="docs/buttons/download.svg" alt="Download beta source ZIP"></a>
+    <a href="https://github.com/LexOutseen/nopeek/archive/refs/tags/v1.0.0-beta.2.zip"><img src="docs/buttons/download.svg" alt="Download beta source ZIP"></a>
     <a href="#install"><img src="docs/buttons/install.svg" alt="Install guide"></a>
     <a href="#contribute"><img src="docs/buttons/contribute.svg" alt="Contribute"></a>
   </p>
@@ -13,7 +13,7 @@
     <a href="#browsers"><img src="docs/buttons/firefox.svg" alt="Firefox beta"></a>
     <a href="#browsers"><img src="docs/buttons/safari.svg" alt="Safari preview"></a>
   </p>
-  <p><a href="https://github.com/fariyaraza621/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/fariyaraza621/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
+  <p><a href="https://github.com/LexOutseen/nopeek/wiki">Wiki</a> · <a href="docs/wiki/Mobile.md">Mobile</a> · <a href="#tour">Screenshots</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/MODELS.md">AI models</a> · <a href="https://github.com/LexOutseen/nopeek/releases/tag/v1.0.0-beta.2">Release notes</a></p>
 </div>
 
 > **Get the beta from GitHub.** Store links will appear here when the listings go live. The ZIP contains source files. [Build the extension](#install) before loading it in your browser.
@@ -53,7 +53,7 @@
 
 ## Install
 
-1. [Download NoPeek 1.0 Beta 2](https://github.com/fariyaraza621/nopeek/archive/refs/tags/v1.0.0-beta.2.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
+1. [Download NoPeek 1.0 Beta 2](https://github.com/LexOutseen/nopeek/archive/refs/tags/v1.0.0-beta.2.zip) and extract the ZIP. Keep the extracted folder in a permanent location.
 2. Install Node.js 22.13.0 with npm 10. Open a terminal in the extracted folder containing **package.json** and run
 
    ~~~sh
@@ -97,11 +97,11 @@ Covering an image does not stop the site from downloading it. AI can miss sensit
 
 ## Contribute
 
-Found a missed image, a layout issue or a browser compatibility gap? [Check existing issues](https://github.com/fariyaraza621/nopeek/issues) or open a report with the browser version, protection level, expected result and steps to reproduce. Use a synthetic example and redact any personal details. For sensitive security reports, follow [SECURITY.md](SECURITY.md).
+Found a missed image, a layout issue or a browser compatibility gap? [Check existing issues](https://github.com/LexOutseen/nopeek/issues) or open a report with the browser version, protection level, expected result and steps to reproduce. Use a synthetic example and redact any personal details. For sensitive security reports, follow [SECURITY.md](SECURITY.md).
 
 ### Make a change
 
-1. [Fork NoPeek](https://github.com/fariyaraza621/nopeek/fork), clone your fork and create a branch from **main**.
+1. [Fork NoPeek](https://github.com/LexOutseen/nopeek/fork), clone your fork and create a branch from **main**.
 2. Follow the [build steps](#install). Edit **extension/** for controls and page filtering, **src/** for AI processing, or **scripts/** for tests and build tools. Rebuild after changing analysis code.
 3. Run the checks below from the repository root. Browser tests use temporary profiles and local fixtures. You can set **NP_BROWSER** to a compatible executable instead of installing Playwright Chromium.
 
@@ -114,7 +114,7 @@ npm run test:ui
 ~~~
 
 4. Stage your changes and run <code>node scripts/check-source.mjs</code>. Keep generated bundles, weights, browser profiles, personal images and backups out of Git.
-5. [Open a pull request](https://github.com/fariyaraza621/nopeek/compare) with a short explanation, test results and screenshots for visual changes. Explain any new permissions or network requests. Only contribute material you have permission to share.
+5. [Open a pull request](https://github.com/LexOutseen/nopeek/compare) with a short explanation, test results and screenshots for visual changes. Explain any new permissions or network requests. Only contribute material you have permission to share.
 
 ## License
 
@@ -123,6 +123,6 @@ Original code is licensed under [GPL-3.0-only](LICENSE). Artwork, branding, mode
 <div align="center">
   <img src="extension/assets/brand.webp" width="62" alt="NoPeek mascot">
   <p><strong>NoPeek by Outseen Digital</strong></p>
-  <a href="https://github.com/fariyaraza621/nopeek/issues/new"><img src="docs/buttons/bug.svg" alt="Report a bug"></a>
+  <a href="https://github.com/LexOutseen/nopeek/issues/new"><img src="docs/buttons/bug.svg" alt="Report a bug"></a>
   <a href="https://buymeacoffee.com/outseendigital"><img src="docs/buttons/coffee.svg" alt="Support development"></a>
 </div>

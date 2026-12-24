@@ -13,6 +13,6 @@ NoPeek covers images while you browse. For a first test, open a regular website,
 | Explicit + suggestive | Include suggestive content |
 | Everything | Cover all supported images |
 
-[Customize filters and covers](Filters.md) · [Understand local processing](Privacy.md) · [Build and test changes](https://github.com/fariyaraza621/nopeek#contribute)
+[Customize filters and covers](Filters.md) · [Understand local processing](Privacy.md) · [Build and test changes](https://github.com/LexOutseen/nopeek#contribute)
 
-[Return to NoPeek](https://github.com/fariyaraza621/nopeek)
+[Return to NoPeek](https://github.com/LexOutseen/nopeek)
